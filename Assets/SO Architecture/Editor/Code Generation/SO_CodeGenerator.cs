@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.IO;
+﻿using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -8,61 +7,6 @@ namespace ScriptableObjectArchitecture.Editor
 {
     public static class SO_CodeGenerator
     {
-        static SO_CodeGenerator()
-        {
-            CreateTargetDirectories();
-            GatherFilePaths();
-        }
-        private static void CreateTargetDirectories()
-        {
-            _targetDirectories = new string[TYPE_COUNT]
-            {
-                Application.dataPath + "/" + SOArchitecture_Settings.Instance.CodeGenerationTargetDirectory + "/Events/Listeners",
-                Application.dataPath + "/" + SOArchitecture_Settings.Instance.CodeGenerationTargetDirectory + "/Events/Game Events",
-                Application.dataPath + "/" + SOArchitecture_Settings.Instance.CodeGenerationTargetDirectory + "/References",
-                Application.dataPath + "/" + SOArchitecture_Settings.Instance.CodeGenerationTargetDirectory + "/Collections",
-                Application.dataPath + "/" + SOArchitecture_Settings.Instance.CodeGenerationTargetDirectory + "/Events/Responses",
-                Application.dataPath + "/" + SOArchitecture_Settings.Instance.CodeGenerationTargetDirectory + "/Variables",
-            };
-        }
-        private static void GatherFilePaths()
-        {
-            string assetPath = Application.dataPath;
-            string folderToStartSearch = Directory.GetParent(assetPath).FullName;
-
-            Queue<string> foldersToCheck = new Queue<string>();
-            foldersToCheck.Enqueue(folderToStartSearch);
-
-            while (foldersToCheck.Count > 0)
-            {
-                string currentDirectory = foldersToCheck.Dequeue();
-
-                foreach (string filePath in Directory.GetFiles(currentDirectory))
-                {
-                    string fileName = Path.GetFileName(filePath);
-
-                    for (int i = 0; i < TYPE_COUNT; i++)
-                    {
-                        if (_templateNames[i] == fileName)
-                            _templatePaths[i] = filePath;
-                    }
-                }
-                foreach (string subDirectory in Directory.GetDirectories(currentDirectory))
-                {
-                    foldersToCheck.Enqueue(subDirectory);
-                }
-            }
-
-            //Double check that all filepaths were found
-            for (int i = 0; i < TYPE_COUNT; i++)
-            {
-                if (_templatePaths[i] == default(string))
-                {
-                    Debug.LogError("Couldn't find path for " + _templatePaths[i]);
-                }
-            }
-        }
-
         public const int TYPE_COUNT = 6;
 
         public struct Data
@@ -94,8 +38,16 @@ namespace ScriptableObjectArchitecture.Editor
             "{0}Variable.cs",
         };
 
-        private static string[] _targetDirectories = null;
-        private static string[] _templatePaths = new string[TYPE_COUNT];
+        private static string[] _targetSubdirectories = new string[TYPE_COUNT]
+        {
+            "/Events/Listeners",
+            "/Events/Game Events",
+            "/References",
+            "/Collections",
+            "/Events/Responses",
+            "/Variables",
+        };
+
         private static string[,] _replacementStrings = null;
 
         private static string TypeName { get { return _replacementStrings[1, 1]; } }
@@ -121,8 +73,15 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private static void GenerateScript(int index)
         {
+            string templatePath = FindTemplatePath(_templateNames[index]);
+            if (templatePath == null)
+            {
+                Debug.LogError("Couldn't find code generation template " + _templateNames[index]);
+                return;
+            }
+
             string targetFilePath = GetTargetFilePath(index);
-            string contents = GetScriptContents(index);
+            string contents = GetScriptContents(templatePath);
 
             if (File.Exists(targetFilePath) && !SOArchitecture_Settings.Instance.CodeGenerationAllowOverwrite)
             {
@@ -135,10 +94,23 @@ namespace ScriptableObjectArchitecture.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(targetFilePath));
             File.WriteAllText(targetFilePath, contents);
         }
-        private static string GetScriptContents(int index)
+        private static string FindTemplatePath(string templateName)
         {
-            string templatePath = _templatePaths[index];
-            string templateContent = File.ReadAllText(templatePath);
+            // FindAssets matches names by substring ("GameEventTemplate" also finds
+            // "GameEventListenerTemplate"), so keep only the exact file name.
+            foreach (string guid in AssetDatabase.FindAssets(templateName))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (Path.GetFileName(path) == templateName)
+                    return path;
+            }
+
+            return null;
+        }
+        private static string GetScriptContents(string templatePath)
+        {
+            // GetFullPath also resolves "Packages/..." paths when the library is installed as a package.
+            string templateContent = File.ReadAllText(Path.GetFullPath(templatePath));
 
             string output = templateContent;
 
@@ -151,7 +123,9 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private static string GetTargetFilePath(int index)
         {
-            return _targetDirectories[index] + "/" + string.Format(_targetFileNames[index], TypeName);
+            // Read the setting on every call, so a changed output folder applies right away.
+            return Application.dataPath + "/" + SOArchitecture_Settings.Instance.CodeGenerationTargetDirectory
+                + _targetSubdirectories[index] + "/" + string.Format(_targetFileNames[index], TypeName);
         }
         private static string CapitalizeFirstLetter(string input)
         {

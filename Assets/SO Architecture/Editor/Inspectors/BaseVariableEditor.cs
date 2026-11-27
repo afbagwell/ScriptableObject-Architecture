@@ -56,6 +56,8 @@ namespace ScriptableObjectArchitecture.Editor
 
             DrawClampedFields();
             DrawReadonlyField();
+
+            serializedObject.ApplyModifiedProperties();
         }
         protected virtual void DrawValue()
         {
@@ -97,9 +99,6 @@ namespace ScriptableObjectArchitecture.Editor
         }
         protected void DrawReadonlyField()
         {
-            if (_isClamped.boolValue)
-                return;
-
             EditorGUILayout.PropertyField(_readOnly, new GUIContent("Read Only", READONLY_TOOLTIP));
 
             _raiseWarningAnimation.target = _readOnly.boolValue;

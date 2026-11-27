@@ -39,20 +39,19 @@ namespace ScriptableObjectArchitecture
             string[] settingsGUIDs = AssetDatabase.FindAssets(AssetDatabaseSearchString);
 
             if(settingsGUIDs.Length == 0)
-            {
                 return null;
-            }
-            else if(settingsGUIDs.Length > 1)
+
+            string settingsPath = AssetDatabase.GUIDToAssetPath(settingsGUIDs[0]);
+
+            // Returning null here would make the caller create a new asset, replacing any settings
+            // already at the default path, so use the first one found.
+            if(settingsGUIDs.Length > 1)
             {
                 Debug.LogWarning("Found more than one instance of SOArchitecture_Settings, you've probably created several SOA settings objects." +
-                    $"\nTo find all instances, type {AssetDatabaseSearchString} into the project view search bar");
-                return null;
+                    $"\nUsing {settingsPath}. To find all instances, type {AssetDatabaseSearchString} into the project view search bar");
             }
-            else
-            {
-                string settingsPath = AssetDatabase.GUIDToAssetPath(settingsGUIDs[0]);
-                return AssetDatabase.LoadAssetAtPath<SOArchitecture_Settings>(settingsPath);
-            }
+
+            return AssetDatabase.LoadAssetAtPath<SOArchitecture_Settings>(settingsPath);
 #else
             throw new System.NullReferenceException();
 #endif

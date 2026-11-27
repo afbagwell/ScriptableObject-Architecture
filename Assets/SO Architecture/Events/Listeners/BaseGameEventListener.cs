@@ -125,13 +125,15 @@ where TResponse : UnityEvent<TType>
         public void AddStackTrace(object obj)
         {
 #if UNITY_EDITOR
-            StackTraces.Insert(0, StackTraceEntry.Create(obj));
+            if (SOArchitecturePreferences.IsDebugEnabled)
+                StackTraceEntry.AddTo(StackTraces, StackTraceEntry.Create(obj));
 #endif
         }
         public void AddStackTrace()
         {
 #if UNITY_EDITOR
-            StackTraces.Insert(0, StackTraceEntry.Create());
+            if (SOArchitecturePreferences.IsDebugEnabled)
+                StackTraceEntry.AddTo(StackTraces, StackTraceEntry.Create());
 #endif
         }
         protected void CreateDebugEntry(UnityEventBase response)

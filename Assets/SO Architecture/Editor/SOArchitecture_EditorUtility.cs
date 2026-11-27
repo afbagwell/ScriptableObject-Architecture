@@ -1,9 +1,7 @@
-﻿using System.IO;
-using System.Reflection;
+﻿using System.Reflection;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
-using UnityEditor.Callbacks;
 using Type = System.Type;
 
 namespace ScriptableObjectArchitecture.Editor
@@ -24,56 +22,6 @@ namespace ScriptableObjectArchitecture.Editor
         private static PropertyDrawerGraph _propertyDrawerGraph;
         private static BindingFlags _fieldBindingsFlag = BindingFlags.Instance | BindingFlags.NonPublic;
         
-        private class AssemblyDefinitionSurrogate
-        {
-            public string name = "";
-        }
-
-        private static void CreatePropertyDrawerGraph()
-        {
-            _propertyDrawerGraph = new PropertyDrawerGraph();
-            HashSet<string> assemblyNamesToCheck = new HashSet<string>()
-            {
-                "Assembly-CSharp-Editor",
-            };
-
-            GetAllAssetDefintionNames(assemblyNamesToCheck);
-
-            string dataPath = Application.dataPath;
-            string libraryPath = dataPath.Substring(0, dataPath.LastIndexOf('/')) + "/Library/ScriptAssemblies";
-
-            foreach (string file in Directory.GetFiles(libraryPath))
-            {
-                if(assemblyNamesToCheck.Contains(Path.GetFileNameWithoutExtension(file)) && Path.GetExtension(file) == ".dll")
-                {
-                    Assembly assembly = Assembly.LoadFrom(file);
-                    _propertyDrawerGraph.CreateGraph(assembly);
-                }
-            }
-        }
-        private static void GetAllAssetDefintionNames(HashSet<string> targetList)
-        {
-            string[] assemblyDefinitionGUIDs = AssetDatabase.FindAssets("t:asmdef");
-
-            foreach (string guid in assemblyDefinitionGUIDs)
-            {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
-
-                if (path.StartsWith("Assets/"))
-                {
-                    string fullPath = Application.dataPath + path.Remove(0, path.IndexOf('/'));
-                    
-                    targetList.Add(GetNameValueFromAssemblyDefinition(fullPath));
-                }
-            }
-        }
-        private static string GetNameValueFromAssemblyDefinition(string fullpath)
-        {
-            string allText = File.ReadAllText(fullpath);
-            AssemblyDefinitionSurrogate surrogate = JsonUtility.FromJson<AssemblyDefinitionSurrogate>(allText);
-
-            return surrogate.name;
-        }
         private static void CreateDebugStyle()
         {
             DebugStyle = new GUIStyle();
@@ -103,8 +51,9 @@ namespace ScriptableObjectArchitecture.Editor
             if (HasBuiltinPropertyDrawer(type))
                 return true;
 
+            // Static, so a script reload (the only way drawers change) rebuilds it.
             if (_propertyDrawerGraph == null)
-                CreatePropertyDrawerGraph();
+                _propertyDrawerGraph = new PropertyDrawerGraph();
 
             return _propertyDrawerGraph.HasPropertyDrawer(type);
         }
@@ -118,11 +67,6 @@ namespace ScriptableObjectArchitecture.Editor
         private static bool IsFromUnityAssembly(Type type)
         {
             return type.Assembly == typeof(GameObject).Assembly;
-        }
-        [DidReloadScripts]
-        private static void OnProjectReloaded()
-        {
-            _propertyDrawerGraph = null;
         }
         private static Texture2D CreateTexture(int width, int height, Color col)
         {
@@ -138,61 +82,45 @@ namespace ScriptableObjectArchitecture.Editor
         }
 
         /// <summary>
-        /// Goes through the entirety of the project and collects data about custom property drawers
+        /// Every type that has a custom property drawer, from every loaded assembly (TypeCache), so
+        /// drawers in packages and in any assembly definition are found.
         /// </summary>
         private class PropertyDrawerGraph
         {
-            private List<Type> _supportedTypes = new List<Type>();
-            private List<Type> _supportedInheritedTypes = new List<Type>();
-            private List<Assembly> _checkedAssemblies = new List<Assembly>();
+            private readonly HashSet<Type> _supportedTypes = new HashSet<Type>();
+            private readonly List<Type> _supportedInheritedTypes = new List<Type>();
+
+            public PropertyDrawerGraph()
+            {
+                FieldInfo typeField = typeof(CustomPropertyDrawer).GetField("m_Type", _fieldBindingsFlag);
+                FieldInfo useForChildrenField = typeof(CustomPropertyDrawer).GetField("m_UseForChildren", _fieldBindingsFlag);
+
+                foreach (Type drawer in TypeCache.GetTypesWithAttribute<CustomPropertyDrawer>())
+                {
+                    foreach (CustomPropertyDrawer attribute in drawer.GetCustomAttributes(typeof(CustomPropertyDrawer), false))
+                    {
+                        Type targetType = (Type)typeField.GetValue(attribute);
+
+                        if ((bool)useForChildrenField.GetValue(attribute))
+                            _supportedInheritedTypes.Add(targetType);
+                        else
+                            _supportedTypes.Add(targetType);
+                    }
+                }
+            }
 
             public bool HasPropertyDrawer(Type type)
             {
-                foreach (Type supportedType in _supportedTypes)
-                {
-                    if (supportedType == type)
-                        return true;
-                }
+                if (_supportedTypes.Contains(type))
+                    return true;
 
                 foreach (Type inheritedSupportedType in _supportedInheritedTypes)
                 {
-                    if (type.IsSubclassOf(inheritedSupportedType))
+                    if (type == inheritedSupportedType || type.IsSubclassOf(inheritedSupportedType))
                         return true;
                 }
 
                 return false;
-            }
-            public void CreateGraph(Assembly assembly)
-            {
-                if (_checkedAssemblies.Contains(assembly))
-                    return;
-
-                _checkedAssemblies.Add(assembly);
-
-                foreach (Type type in assembly.GetTypes())
-                {
-                    object[] attributes = type.GetCustomAttributes(typeof(CustomPropertyDrawer), false);
-
-                    foreach (object attribute in attributes)
-                    {
-                        if (attribute is CustomPropertyDrawer)
-                        {
-                            CustomPropertyDrawer drawerData = attribute as CustomPropertyDrawer;
-
-                            bool useForChildren = (bool)typeof(CustomPropertyDrawer).GetField("m_UseForChildren", _fieldBindingsFlag).GetValue(drawerData);
-                            Type targetType = (Type)typeof(CustomPropertyDrawer).GetField("m_Type", _fieldBindingsFlag).GetValue(drawerData);
-
-                            if (useForChildren)
-                            {
-                                _supportedInheritedTypes.Add(targetType);
-                            }
-                            else
-                            {
-                                _supportedTypes.Add(targetType);
-                            }
-                        }
-                    }
-                }
             }
         }
     }

@@ -15,17 +15,10 @@ namespace ScriptableObjectArchitecture
         {
             AddStackTrace(value);
 
-            for (int i = _typedListeners.Count - 1; i >= 0; i--)
-                _typedListeners[i].OnEventRaised(value);
-
-            for (int i = _listeners.Count - 1; i >= 0; i--)
-                _listeners[i].OnEventRaised();
-
-            for (int i = _typedActions.Count - 1; i >= 0; i--)
-                _typedActions[i](value);
-
-            for (int i = _actions.Count - 1; i >= 0; i--)
-                _actions[i]();
+            InvokeAll(_typedListeners, value, (listener, v) => listener.OnEventRaised(v));
+            InvokeAll(_listeners, listener => listener.OnEventRaised());
+            InvokeAll(_typedActions, value, (action, v) => action(v));
+            InvokeAll(_actions, action => action());
         }
         public void AddListener(IGameEventListener<T> listener)
         {
@@ -34,8 +27,7 @@ namespace ScriptableObjectArchitecture
         }
         public void RemoveListener(IGameEventListener<T> listener)
         {
-            if (_typedListeners.Contains(listener))
-                _typedListeners.Remove(listener);
+            _typedListeners.Remove(listener);
         }
         public void AddListener(System.Action<T> action)
         {
@@ -44,8 +36,7 @@ namespace ScriptableObjectArchitecture
         }
         public void RemoveListener(System.Action<T> action)
         {
-            if (_typedActions.Contains(action))
-                _typedActions.Remove(action);
+            _typedActions.Remove(action);
         }
         public override string ToString()
         {
@@ -64,14 +55,14 @@ namespace ScriptableObjectArchitecture
         {
 #if UNITY_EDITOR
             if (SOArchitecturePreferences.IsDebugEnabled)
-                _stackTraces.Insert(0, StackTraceEntry.Create());
+                StackTraceEntry.AddTo(_stackTraces, StackTraceEntry.Create());
 #endif
         }
         public void AddStackTrace(object value)
         {
 #if UNITY_EDITOR
             if(SOArchitecturePreferences.IsDebugEnabled)
-                _stackTraces.Insert(0, StackTraceEntry.Create(value));
+                StackTraceEntry.AddTo(_stackTraces, StackTraceEntry.Create(value));
 #endif
         }
 
@@ -79,11 +70,40 @@ namespace ScriptableObjectArchitecture
         {
             AddStackTrace();
 
-            for (int i = _listeners.Count - 1; i >= 0; i--)
-                _listeners[i].OnEventRaised();
+            InvokeAll(_listeners, listener => listener.OnEventRaised());
+            InvokeAll(_actions, action => action());
+        }
 
-            for (int i = _actions.Count - 1; i >= 0; i--)
-                _actions[i]();
+        /// <summary>
+        /// Calls every item, newest first, from a snapshot of the list. A callback may add or remove
+        /// listeners (e.g. by disabling their GameObject): each item is called at most once, items
+        /// removed during the raise are skipped, and items added during it wait for the next raise.
+        /// The snapshot comes from a pool, so a raise allocates nothing. Pass non-capturing lambdas.
+        /// </summary>
+        protected static void InvokeAll<TItem, TArg>(List<TItem> list, TArg arg, System.Action<TItem, TArg> invoke)
+        {
+            if (list.Count == 0)
+                return;
+
+            List<TItem> snapshot = UnityEngine.Pool.ListPool<TItem>.Get();
+            try
+            {
+                snapshot.AddRange(list);
+
+                for (int i = snapshot.Count - 1; i >= 0; i--)
+                {
+                    if (list.Contains(snapshot[i]))
+                        invoke(snapshot[i], arg);
+                }
+            }
+            finally
+            {
+                UnityEngine.Pool.ListPool<TItem>.Release(snapshot);
+            }
+        }
+        protected static void InvokeAll<TItem>(List<TItem> list, System.Action<TItem> invoke)
+        {
+            InvokeAll(list, invoke, (item, call) => call(item));
         }
         public void AddListener(IGameEventListener listener)
         {
@@ -92,8 +112,7 @@ namespace ScriptableObjectArchitecture
         }
         public void RemoveListener(IGameEventListener listener)
         {
-            if (_listeners.Contains(listener))
-                _listeners.Remove(listener);
+            _listeners.Remove(listener);
         }
         public void AddListener(System.Action action)
         {
@@ -102,8 +121,7 @@ namespace ScriptableObjectArchitecture
         }
         public void RemoveListener(System.Action action)
         {
-            if (_actions.Contains(action))
-                _actions.Remove(action);
+            _actions.Remove(action);
         }
         public virtual void RemoveAll()
         {

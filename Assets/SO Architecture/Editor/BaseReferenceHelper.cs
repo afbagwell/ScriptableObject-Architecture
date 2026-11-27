@@ -23,7 +23,6 @@ public static class BaseReferenceHelper
         }
         else if(IsList(referenceType))
         {
-            Debug.Log("Is list!");
             referenceType = referenceType.GetGenericArguments()[0];
         }
         

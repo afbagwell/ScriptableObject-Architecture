@@ -17,7 +17,14 @@ namespace ScriptableObjectArchitecture
         /// </summary>
         public static bool IsDebugEnabled
         {
-            get { return GetBoolPref(ENABLE_DEBUG_PREF, ENABLE_DEBUG_DEFAULT); }
+            // Cached: this is read on every event raise, and EditorPrefs is a registry read on Windows.
+            get
+            {
+                if (!_isDebugEnabled.HasValue)
+                    _isDebugEnabled = GetBoolPref(ENABLE_DEBUG_PREF, ENABLE_DEBUG_DEFAULT);
+
+                return _isDebugEnabled.Value;
+            }
         }
 
         /// <summary>
@@ -25,8 +32,18 @@ namespace ScriptableObjectArchitecture
         /// </summary>
         public static bool AreGizmosEnabled
         {
-            get { return GetBoolPref(DRAW_EVENT_GIZMOS_PREF, DRAW_EVENT_GIZMOS_DEFAULT); }
+            // Cached: this is read on every gizmo draw of every listener.
+            get
+            {
+                if (!_areGizmosEnabled.HasValue)
+                    _areGizmosEnabled = GetBoolPref(DRAW_EVENT_GIZMOS_PREF, DRAW_EVENT_GIZMOS_DEFAULT);
+
+                return _areGizmosEnabled.Value;
+            }
         }
+
+        private static bool? _isDebugEnabled;
+        private static bool? _areGizmosEnabled;
 
         // UI
         private const string PREFERENCES_TITLE_PATH = "Preferences/SOArchitecture";
@@ -63,7 +80,7 @@ namespace ScriptableObjectArchitecture
         private const string ENABLE_DEBUG_PREF = "SOArchitecture.EnableDebug";
 
         private const bool DRAW_EVENT_GIZMOS_DEFAULT = true;
-        private const bool ENABLE_DEBUG_DEFAULT = true;
+        private const bool ENABLE_DEBUG_DEFAULT = false;
 
         static SOArchitecturePreferences()
         {
@@ -150,6 +167,7 @@ namespace ScriptableObjectArchitecture
             if (GUI.changed)
             {
                 EditorPrefs.SetBool(DRAW_EVENT_GIZMOS_PREF, drawEventPref);
+                _areGizmosEnabled = drawEventPref;
             }
 
             // Enable Debug
@@ -163,6 +181,7 @@ namespace ScriptableObjectArchitecture
             if (GUI.changed)
             {
                 EditorPrefs.SetBool(ENABLE_DEBUG_PREF, enableDebugPref);
+                _isDebugEnabled = enableDebugPref;
             }
         }
 

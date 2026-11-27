@@ -107,12 +107,19 @@ namespace ScriptableObjectArchitecture
         }
         public virtual T SetValue(T newValue)
         {
-            if (_readOnly)
+            if (ReadOnly)
             {
                 RaiseReadonlyWarning();
                 return _value;
             }
-            else if(Clampable && IsClamped)
+
+            return ApplyValue(newValue);
+        }
+        // Read-only stops writes from game code, not the variable's own upkeep
+        // (inspector validation, resetting to the default value).
+        private T ApplyValue(T newValue)
+        {
+            if(Clampable && IsClamped)
             {
                 newValue = ClampValue(newValue);
             }
@@ -138,7 +145,7 @@ namespace ScriptableObjectArchitecture
         }
         private void RaiseReadonlyWarning()
         {
-            if (!_readOnly || !_raiseWarning)
+            if (!ReadOnly || !_raiseWarning)
                 return;
 
             Debug.LogWarning("Tried to set value on " + name + ", but value is readonly!", this);
@@ -151,21 +158,40 @@ namespace ScriptableObjectArchitecture
         {
             return variable.Value;
         }
-        public void OnValidate()
+        // Unity messages are virtual so a subclass overrides them (and calls base) instead of
+        // hiding them, which would silently skip the default-value reset and play-mode restore.
+        public virtual void OnValidate()
         {
-            SetValue(Value);
+            ApplyValue(_value);
         }
-        public void OnEnable()
+        public virtual void OnEnable()
         {
             _oldValue = _value;
 
             if(UseDefaultValue)
                 ResetToDefaultValue();
+
+#if UNITY_EDITOR
+            StartPlayModeRestore();
+#endif
         }
+        protected virtual void OnDisable()
+        {
+#if UNITY_EDITOR
+            StopPlayModeRestore();
+#endif
+        }
+
+#if UNITY_EDITOR
+        protected override void OnPlayModeStateRestored()
+        {
+            _oldValue = _value;
+        }
+#endif
 
         private void ResetToDefaultValue()
         {
-            Value = _defaultValue;
+            ApplyValue(_defaultValue);
         }
     }
     public abstract class BaseVariable<T, TEvent> : BaseVariable<T> where TEvent : UnityEvent<T>

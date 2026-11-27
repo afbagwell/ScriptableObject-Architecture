@@ -43,8 +43,7 @@ namespace ScriptableObjectArchitecture
         }
         public void Remove(T obj)
         {
-            if (_list.Contains(obj))
-                _list.Remove(obj);
+            _list.Remove(obj);
         }
         public void Clear()
         {
@@ -80,6 +79,22 @@ namespace ScriptableObjectArchitecture
         }
         public T[] ToArray() {
             return _list.ToArray();
+        }
+
+        // Put the list back the way it was before Play (see SOArchitectureBaseObject), so items
+        // added while playing, often scene objects destroyed afterwards, don't carry over.
+        // Virtual so a subclass overrides (and calls base) instead of hiding them.
+        protected virtual void OnEnable()
+        {
+#if UNITY_EDITOR
+            StartPlayModeRestore();
+#endif
+        }
+        protected virtual void OnDisable()
+        {
+#if UNITY_EDITOR
+            StopPlayModeRestore();
+#endif
         }
     } 
 }

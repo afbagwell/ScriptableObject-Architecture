@@ -87,7 +87,8 @@ namespace ScriptableObjectArchitecture
         }
         public override string ToString()
         {
-            return Value.ToString();
+            TBase value = Value;
+            return value == null ? "null" : value.ToString();
         }
     }
 

@@ -11,7 +11,7 @@ Reading the [Quick Start Page](https://github.com/DanielEverland/ScriptableObjec
 
 # Features
 - Automatic Script Generation
-- Variables - All C# primitives
+- Variables - bool, int, float, string and common Unity types (Vector2/3/4, Quaternion, Color, GameObject, AudioClip, ...); add more with the code generator
 - Clamped Variables
 - Variable References
 - Typed Events
