@@ -7,7 +7,7 @@ namespace ScriptableObjectArchitecture
     {
         private StackTraceEntry(string trace)
         {
-            _id = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
+            _id = ++_nextId;
             _stackTrace = trace;
 
             if (Application.isPlaying)
@@ -19,7 +19,7 @@ namespace ScriptableObjectArchitecture
         {
             _value = value;
             _constructedWithValue = true;
-            _id = UnityEngine.Random.Range(int.MinValue, int.MaxValue);
+            _id = ++_nextId;
             _stackTrace = trace;
 
             if (Application.isPlaying)
@@ -27,6 +27,8 @@ namespace ScriptableObjectArchitecture
                 _frameCount = Time.frameCount;
             }
         }
+
+        private static int _nextId;
 
         private readonly int _id;
         private readonly int _frameCount;

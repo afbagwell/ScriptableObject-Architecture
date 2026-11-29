@@ -161,6 +161,37 @@ namespace ScriptableObjectArchitecture.Tests
         }
     }
 
+    // Stack trace entries must not use the game's random number generator.
+    public class StackTraceEntryIdTests
+    {
+        [Test]
+        public void Create_DoesNotChangeUnityRandomSequence()
+        {
+            Random.State oldState = Random.state;
+            try
+            {
+                Random.InitState(42);
+                float expected = Random.value;
+
+                Random.InitState(42);
+                StackTraceEntry.Create();
+                StackTraceEntry.Create(1);
+
+                Assert.AreEqual(expected, Random.value);
+            }
+            finally
+            {
+                Random.state = oldState;
+            }
+        }
+
+        [Test]
+        public void Create_GivesEachEntryADifferentId()
+        {
+            Assert.AreNotEqual(StackTraceEntry.Create(), StackTraceEntry.Create());
+        }
+    }
+
     // Stack traces are capped, and listeners respect the Enable Debug preference.
     public class StackTraceLimitTests
     {
