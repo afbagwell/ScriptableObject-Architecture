@@ -9,8 +9,8 @@ namespace ScriptableObjectArchitecture.Tests
     internal static class TestVariables
     {
         /// <summary>
-        /// Creates an IntVariable with its serialized fields set. Going through SerializedObject also
-        /// creates the variable's UnityEvent, which CreateInstance leaves null.
+        /// Creates an IntVariable with its serialized fields set through SerializedObject, since
+        /// most of them are private.
         /// </summary>
         public static IntVariable CreateInt(int value, bool readOnly = false, bool useDefault = false, int defaultValue = 0,
             bool clamped = false, int min = 0, int max = 0)

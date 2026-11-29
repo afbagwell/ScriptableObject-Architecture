@@ -10,7 +10,7 @@ namespace ScriptableObjectArchitecture
 {
     public abstract class BaseGameEventListener<TType, TEvent, TResponse> : DebuggableGameEventListener, IGameEventListener<TType>
 where TEvent : GameEventBase<TType>
-where TResponse : UnityEvent<TType>
+where TResponse : UnityEvent<TType>, new()
     {
         protected override ScriptableObject GameEvent { get { return _event; } }
         protected override UnityEventBase Response { get { return _response; } }
@@ -19,8 +19,10 @@ where TResponse : UnityEvent<TType>
         private TEvent _previouslyRegisteredEvent = default(TEvent);
         [SerializeField]
         private TEvent _event = default(TEvent);
+        // Created here because Unity only fills serialized fields when it loads an object, so a
+        // listener added with AddComponent would otherwise have a null response.
         [SerializeField]
-        private TResponse _response = default(TResponse);
+        private TResponse _response = new TResponse();
 
         [SerializeField]
         protected TType _debugValue = default(TType);
@@ -60,7 +62,7 @@ where TResponse : UnityEvent<TType>
     }
     public abstract class BaseGameEventListener<TEvent, TResponse> : DebuggableGameEventListener, IGameEventListener
         where TEvent : GameEventBase
-        where TResponse : UnityEvent
+        where TResponse : UnityEvent, new()
     {
         protected override ScriptableObject GameEvent { get { return _event; } }
         protected override UnityEventBase Response { get { return _response; } }
@@ -69,8 +71,9 @@ where TResponse : UnityEvent<TType>
         private TEvent _previouslyRegisteredEvent = default(TEvent);
         [SerializeField]
         private TEvent _event = default(TEvent);
+        // See the typed listener above: created here so AddComponent doesn't leave it null.
         [SerializeField]
-        private TResponse _response = default(TResponse);
+        private TResponse _response = new TResponse();
 
         public void OnEventRaised()
         {

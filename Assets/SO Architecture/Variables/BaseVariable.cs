@@ -194,10 +194,12 @@ namespace ScriptableObjectArchitecture
             ApplyValue(_defaultValue);
         }
     }
-    public abstract class BaseVariable<T, TEvent> : BaseVariable<T> where TEvent : UnityEvent<T>
+    public abstract class BaseVariable<T, TEvent> : BaseVariable<T> where TEvent : UnityEvent<T>, new()
     {
+        // Created here because Unity only fills serialized fields when it loads an object, so a
+        // variable made with CreateInstance would otherwise have a null event.
         [SerializeField]
-        private TEvent _event = default(TEvent);
+        private TEvent _event = new TEvent();
 
         public override void Raise()
         {

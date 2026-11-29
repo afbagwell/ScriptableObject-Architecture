@@ -144,7 +144,6 @@ namespace ScriptableObjectArchitecture.Tests
             try
             {
                 var listener = go.AddComponent<GameEventListener>();
-                // AddComponent leaves the serialized UnityEvent null until Unity deserializes it.
                 var so = new SerializedObject(listener);
                 so.FindProperty("_showDebugFields").boolValue = true;
                 so.ApplyModifiedPropertiesWithoutUndo();
@@ -190,8 +189,6 @@ namespace ScriptableObjectArchitecture.Tests
             if (variable == null)
             {
                 variable = ScriptableObject.CreateInstance<IntVariable>();
-                // Set through SerializedObject: CreateInstance leaves the variable's UnityEvent null
-                // until Unity deserializes it, so setting Value directly here would throw.
                 var so = new SerializedObject(variable);
                 so.FindProperty("_value").intValue = 100;
                 so.ApplyModifiedPropertiesWithoutUndo();
