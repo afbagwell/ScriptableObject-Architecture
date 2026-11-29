@@ -21,15 +21,11 @@ namespace ScriptableObjectArchitecture.Editor
         protected readonly SerializedProperty _iterator;
         protected readonly SerializedProperty _endProperty;
 
-        private bool _consumeChildren;
-        private int _parentDepth;
-
         public virtual bool Next()
         {
             bool nextVisible = false;
             if (IsSingleLine(_iterator))
             {
-                _parentDepth = _iterator.depth;
                 nextVisible = _iterator.NextVisible(false);
             }
             else
@@ -55,14 +51,6 @@ namespace ScriptableObjectArchitecture.Editor
         public virtual void End()
         {
         }
-        private void UpdateState(SerializedProperty property)
-        {
-            if (IsSingleLine(_iterator))
-            {
-                _parentDepth = _iterator.depth;
-                _consumeChildren = true;
-            }
-        }
         private bool CanDraw()
         {
             return !SerializedProperty.EqualContents(_iterator, _endProperty);
@@ -85,10 +73,6 @@ namespace ScriptableObjectArchitecture.Editor
             }
 
             return false;
-        }
-        private bool NextVisible()
-        {
-            return _iterator.NextVisible(true);
         }
     }
 }

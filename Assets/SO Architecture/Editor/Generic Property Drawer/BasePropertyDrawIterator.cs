@@ -25,27 +25,13 @@ namespace ScriptableObjectArchitecture.Editor
         {
             EditorGUI.indentLevel = GetIndent(_iterator.depth);
 
-            if (IsCustom(_iterator))
+            if (_drawLabel)
             {
-                if (_drawLabel)
-                {
-                    DrawPropertyWithLabel();
-                }
-                else
-                {
-                    DrawProperty();
-                }
+                DrawPropertyWithLabel();
             }
             else
             {
-                if (_drawLabel)
-                {
-                    DrawPropertyWithLabel();
-                }
-                else
-                {
-                    DrawProperty();
-                }
+                DrawProperty();
             }
         }
         public override void End()
@@ -57,10 +43,6 @@ namespace ScriptableObjectArchitecture.Editor
         private int GetIndent(int depth)
         {
             return _startIndentLevel + (depth - _startDepth);
-        }
-        private bool IsCustom(SerializedProperty property)
-        {
-            return property.propertyType == SerializedPropertyType.Generic;
         }
     }
 }
