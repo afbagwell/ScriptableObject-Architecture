@@ -8,28 +8,26 @@ namespace ScriptableObjectArchitecture.Editor
 {
     public static class SOArchitecture_EditorUtility
     {
-        static SOArchitecture_EditorUtility()
-        {
-            CreateDebugStyle();
-        }
-
         /// <summary>
         /// A debug <see cref="GUIStyle"/> that allows for identification of EditorGUI Rect issues.
         /// </summary>
-        public static GUIStyle DebugStyle { get; private set; }
+        [System.Obsolete("DebugStyle is not used. It will be removed in a future version.")]
+        public static GUIStyle DebugStyle => _debugStyle ??= CreateDebugStyle();
         private const float DebugStyleBackgroundAlpha = 0.33f;
 
+        private static GUIStyle _debugStyle;
         private static PropertyDrawerGraph _propertyDrawerGraph;
         private static BindingFlags _fieldBindingsFlag = BindingFlags.Instance | BindingFlags.NonPublic;
 
-        private static void CreateDebugStyle()
+        private static GUIStyle CreateDebugStyle()
         {
-            DebugStyle = new GUIStyle();
-
             Color debugColor = Color.magenta;
             debugColor.a = DebugStyleBackgroundAlpha;
 
-            DebugStyle.normal.background = CreateTexture(2, 2, debugColor);
+            var style = new GUIStyle();
+            style.normal.background = CreateTexture(2, 2, debugColor);
+
+            return style;
         }
 
         /// <summary>

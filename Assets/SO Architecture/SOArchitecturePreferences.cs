@@ -66,14 +66,12 @@ namespace ScriptableObjectArchitecture
 
         private static readonly GUILayoutOption _maxWidth;
 
-#if UNITY_2018_3_OR_NEWER
         // Searchable Fields
         private static readonly string[] _keywords =
         {
             "Scriptable",
             "Architecture"
         };
-#endif
 
         // User Editor Preferences
         private const string DRAW_EVENT_GIZMOS_PREF = "SOArchitecture.DrawEventGizmoos";
@@ -87,7 +85,6 @@ namespace ScriptableObjectArchitecture
             _maxWidth = GUILayout.MaxWidth(200f);
         }
 
-#if UNITY_2018_3_OR_NEWER
         [SettingsProvider]
         private static SettingsProvider CreateProjectPreferenceSettingsProvider()
         {
@@ -106,12 +103,6 @@ namespace ScriptableObjectArchitecture
                 guiHandler = DrawPersonalPrefsGUI,
                 keywords = _keywords
             };
-        }
-#endif
-        private static void DrawAllGUI()
-        {
-            DrawProjectGUI();
-            DrawPersonalPrefsGUI();
         }
 
         private static void DrawProjectGUI(string value = "")
