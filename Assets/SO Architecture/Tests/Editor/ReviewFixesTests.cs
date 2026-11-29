@@ -192,6 +192,33 @@ namespace ScriptableObjectArchitecture.Tests
         }
     }
 
+    // The event inspector's Raise button works for event classes that users write.
+    public class GameEventEditorTests
+    {
+        private class CustomGameEvent : GameEventBase
+        {
+        }
+
+        [Test]
+        public void Target_AcceptsCustomGameEventBaseSubclass()
+        {
+            var evt = ScriptableObject.CreateInstance<CustomGameEvent>();
+            UnityEditor.Editor editor = UnityEditor.Editor.CreateEditor(evt);
+            try
+            {
+                Assert.IsInstanceOf<ScriptableObjectArchitecture.Editor.GameEventEditor>(editor);
+                PropertyInfo target = editor.GetType().GetProperty("Target", BindingFlags.Instance | BindingFlags.NonPublic);
+
+                Assert.AreSame(evt, target.GetValue(editor));
+            }
+            finally
+            {
+                Object.DestroyImmediate(editor);
+                Object.DestroyImmediate(evt);
+            }
+        }
+    }
+
     // Stack traces are capped, and listeners respect the Enable Debug preference.
     public class StackTraceLimitTests
     {

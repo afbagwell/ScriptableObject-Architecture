@@ -6,7 +6,7 @@ namespace ScriptableObjectArchitecture.Editor
     [CustomEditor(typeof(GameEventBase), true)]
     public sealed class GameEventEditor : BaseGameEventEditor
     {
-        private GameEvent Target => (GameEvent)target;
+        private GameEventBase Target => (GameEventBase)target;
 
         protected override void DrawRaiseButton()
         {
