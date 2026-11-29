@@ -71,7 +71,7 @@ namespace ScriptableObjectArchitecture.Editor
                 {
                     using (new EditorGUI.IndentLevelScope())
                     {
-                        GenericPropertyDrawer.DrawPropertyDrawerLayout(_defaultValueProperty, Target.ReferenceType);
+                        GenericPropertyDrawer.DrawPropertyDrawerLayout(_defaultValueProperty, Target.Type);
                     }
                 }
             }
