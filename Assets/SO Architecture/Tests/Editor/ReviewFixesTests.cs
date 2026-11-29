@@ -79,6 +79,32 @@ namespace ScriptableObjectArchitecture.Tests
         }
 
         [Test]
+        public void Raise_ListenerCallsRemoveAll_LaterListenersAreSkipped()
+        {
+            var evt = ScriptableObject.CreateInstance<IntGameEvent>();
+            var a = new TypedListener();
+            var b = new TypedListener();
+            evt.AddListener(a);
+            evt.AddListener(b);
+            b.OnRaised = evt.RemoveAll;
+            int actionCalls = 0;
+            evt.AddListener((int v) => actionCalls++);
+
+            try
+            {
+                evt.Raise(1);
+
+                Assert.AreEqual(1, b.Calls);
+                Assert.AreEqual(0, a.Calls, "Listener removed by RemoveAll during the raise");
+                Assert.AreEqual(0, actionCalls, "Action removed by RemoveAll during the raise");
+            }
+            finally
+            {
+                Object.DestroyImmediate(evt);
+            }
+        }
+
+        [Test]
         public void TypedRemoveAll_RemovesTypedAndUntypedListeners()
         {
             IntGameEvent evt = ScriptableObject.CreateInstance<IntGameEvent>();
