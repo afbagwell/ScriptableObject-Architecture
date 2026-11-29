@@ -77,6 +77,35 @@ namespace ScriptableObjectArchitecture.Tests
                 Object.DestroyImmediate(evt);
             }
         }
+
+        [Test]
+        public void TypedRemoveAll_RemovesTypedAndUntypedListeners()
+        {
+            var evt = ScriptableObject.CreateInstance<IntGameEvent>();
+            var typed = new TypedListener();
+            var untyped = new Listener();
+            int typedActionCalls = 0;
+            int actionCalls = 0;
+            evt.AddListener(typed);
+            evt.AddListener(untyped);
+            evt.AddListener((int v) => typedActionCalls++);
+            evt.AddListener(() => actionCalls++);
+
+            try
+            {
+                evt.RemoveAll();
+                evt.Raise(1);
+
+                Assert.AreEqual(0, typed.Calls, "Typed listener");
+                Assert.AreEqual(0, untyped.Calls, "Untyped listener");
+                Assert.AreEqual(0, typedActionCalls, "Typed action");
+                Assert.AreEqual(0, actionCalls, "Untyped action");
+            }
+            finally
+            {
+                Object.DestroyImmediate(evt);
+            }
+        }
     }
 
     // Stack traces are capped, and listeners respect the Enable Debug preference.

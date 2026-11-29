@@ -38,6 +38,12 @@ namespace ScriptableObjectArchitecture
         {
             _typedActions.Remove(action);
         }
+        public override void RemoveAll()
+        {
+            base.RemoveAll();
+            _typedListeners.Clear();
+            _typedActions.Clear();
+        }
         public override string ToString()
         {
             return "GameEventBase<" + typeof(T) + ">";
