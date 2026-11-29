@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -12,7 +12,7 @@ namespace ScriptableObjectArchitecture.Editor
         {
             CreateDebugStyle();
         }
-        
+
         /// <summary>
         /// A debug <see cref="GUIStyle"/> that allows for identification of EditorGUI Rect issues.
         /// </summary>
@@ -21,7 +21,7 @@ namespace ScriptableObjectArchitecture.Editor
 
         private static PropertyDrawerGraph _propertyDrawerGraph;
         private static BindingFlags _fieldBindingsFlag = BindingFlags.Instance | BindingFlags.NonPublic;
-        
+
         private static void CreateDebugStyle()
         {
             DebugStyle = new GUIStyle();
@@ -82,8 +82,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
 
         /// <summary>
-        /// Every type that has a custom property drawer, from every loaded assembly (TypeCache), so
-        /// drawers in packages and in any assembly definition are found.
+        /// All types that have a custom property drawer, from all loaded assemblies (TypeCache). This includes drawers in packages and in assembly definitions.
         /// </summary>
         private class PropertyDrawerGraph
         {

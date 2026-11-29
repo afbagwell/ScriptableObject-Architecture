@@ -1,11 +1,11 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 using ScriptableObjectArchitecture;
 
 namespace $NAMESPACE$
 {
-	[System.Serializable]
-	public sealed class $TYPE_NAME$UnityEvent : UnityEvent<$TYPE$>
-	{
-	}
+    [System.Serializable]
+    public sealed class $TYPE_NAME$UnityEvent : UnityEvent<$TYPE$>
+    {
+    }
 }

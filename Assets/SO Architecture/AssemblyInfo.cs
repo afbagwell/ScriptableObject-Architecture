@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
-// Expose internal members to editor assembly for inspectors, other editor windows or functions
+// Give the editor assembly access to internal members.
 [assembly: InternalsVisibleTo("ScriptableObject-Architecture.Editor")]

@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using Type = System.Type;
 
 namespace ScriptableObjectArchitecture
@@ -30,5 +30,5 @@ namespace ScriptableObjectArchitecture
         {
             return List.Contains(obj);
         }
-	}
+    }
 }

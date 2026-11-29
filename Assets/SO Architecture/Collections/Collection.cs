@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -81,9 +81,8 @@ namespace ScriptableObjectArchitecture
             return _list.ToArray();
         }
 
-        // Put the list back the way it was before Play (see SOArchitectureBaseObject), so items
-        // added while playing, often scene objects destroyed afterwards, don't carry over.
-        // Virtual so a subclass overrides (and calls base) instead of hiding them.
+        // Restore the list to its state before Play (see SOArchitectureBaseObject). Items added in Play mode are often scene objects that are destroyed after Play.
+        // Virtual, so a subclass overrides them (and calls base) instead of hiding them.
         protected virtual void OnEnable()
         {
 #if UNITY_EDITOR
@@ -96,5 +95,5 @@ namespace ScriptableObjectArchitecture
             StopPlayModeRestore();
 #endif
         }
-    } 
+    }
 }

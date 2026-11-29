@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScriptableObjectArchitecture
@@ -98,7 +98,7 @@ namespace ScriptableObjectArchitecture
         protected T _maxClampedValue = default(T);
         [SerializeField]
         protected T _defaultValue;
-        
+
         private T _oldValue;
 
         public virtual T SetValue(BaseVariable<T> value)
@@ -115,8 +115,7 @@ namespace ScriptableObjectArchitecture
 
             return ApplyValue(newValue);
         }
-        // Read-only stops writes from game code, not the variable's own upkeep
-        // (inspector validation, resetting to the default value).
+        // Read-only stops writes from game code, not the variable's own upkeep (inspector validation, reset to the default value).
         private T ApplyValue(T newValue)
         {
             if(Clampable && IsClamped)
@@ -158,8 +157,7 @@ namespace ScriptableObjectArchitecture
         {
             return variable.Value;
         }
-        // Unity messages are virtual so a subclass overrides them (and calls base) instead of
-        // hiding them, which would silently skip the default-value reset and play-mode restore.
+        // Unity messages are virtual, so a subclass overrides them (and calls base) instead of hiding them. Hiding them would skip the default-value reset and the play-mode restore.
         public virtual void OnValidate()
         {
             ApplyValue(_value);
@@ -196,8 +194,7 @@ namespace ScriptableObjectArchitecture
     }
     public abstract class BaseVariable<T, TEvent> : BaseVariable<T> where TEvent : UnityEvent<T>, new()
     {
-        // Created here because Unity only fills serialized fields when it loads an object, so a
-        // variable made with CreateInstance would otherwise have a null event.
+        // Unity fills serialized fields only when it loads an object. Create it here so CreateInstance does not leave a null event.
         [SerializeField]
         private TEvent _event = new TEvent();
 

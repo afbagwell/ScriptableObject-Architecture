@@ -1,4 +1,4 @@
-﻿namespace ScriptableObjectArchitecture
+namespace ScriptableObjectArchitecture
 {
     public interface IGameEvent<T>
     {
@@ -13,5 +13,5 @@
         void AddListener(IGameEventListener listener);
         void RemoveListener(IGameEventListener listener);
         void RemoveAll();
-    } 
+    }
 }

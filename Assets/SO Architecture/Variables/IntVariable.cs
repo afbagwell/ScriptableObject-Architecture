@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScriptableObjectArchitecture
@@ -28,5 +28,5 @@ namespace ScriptableObjectArchitecture
                 return value;
             }
         }
-    } 
+    }
 }

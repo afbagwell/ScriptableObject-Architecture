@@ -12,5 +12,5 @@ namespace ScriptableObjectArchitecture
         order = SOArchitecture_Utility.ASSET_MENU_ORDER_COLLECTIONS + 11)]
     public sealed class Vector3Variable : BaseVariable<Vector3, Vector3Event>
     {
-    } 
+    }
 }

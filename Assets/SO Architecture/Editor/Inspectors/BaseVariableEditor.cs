@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEditor;
 using UnityEditor.AnimatedValues;
 
@@ -23,7 +23,7 @@ namespace ScriptableObjectArchitecture.Editor
         private AnimBool _useDefaultValueAnimation;
         private AnimBool _raiseWarningAnimation;
         private AnimBool _isClampedVariableAnimation;
-        
+
         private const string READONLY_TOOLTIP = "Should this value be changable during runtime? Will still be editable in the inspector regardless";
 
         protected virtual void OnEnable()
@@ -93,9 +93,9 @@ namespace ScriptableObjectArchitecture.Editor
                         EditorGUILayout.PropertyField(_minValueProperty);
                         EditorGUILayout.PropertyField(_maxValueProperty);
                     }
-                }                
+                }
             }
-            
+
         }
         protected void DrawReadonlyField()
         {

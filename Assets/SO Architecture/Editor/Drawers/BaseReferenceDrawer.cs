@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Reflection;
 using UnityEditor;
 using UnityEngine;
@@ -26,8 +26,7 @@ namespace ScriptableObjectArchitecture.Editor
         private const string USE_CONSTANT_VALUE_PROPERTY_NAME = "_useConstant";
 
         // Warnings
-        private const string COULD_NOT_FIND_VALUE_FIELD_WARNING_FORMAT =
-            "Could not find FieldInfo for [{0}] specific property drawer on type [{1}].";
+        private const string COULD_NOT_FIND_VALUE_FIELD_WARNING_FORMAT = "Could not find FieldInfo for [{0}] specific property drawer on type [{1}].";
 
         private Type ValueType { get { return BaseReferenceHelper.GetValueType(fieldInfo); } }
         private bool SupportsMultiLine { get { return SOArchitecture_EditorUtility.SupportsMultiLine(ValueType); } }
@@ -39,20 +38,19 @@ namespace ScriptableObjectArchitecture.Editor
 
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
-            // Get properties
             this.property = property;
             useConstant = property.FindPropertyRelative("_useConstant");
             constantValue = property.FindPropertyRelative("_constantValue");
             variable = property.FindPropertyRelative("_variable");
-                        
+
             int oldIndent = ResetIndent();
 
             Rect fieldRect = DrawLabel(position, property, label);
             Rect valueRect = DrawField(position, fieldRect);
             DrawValue(position, valueRect);
-            
+
             EndIndent(oldIndent);
-            
+
             property.serializedObject.ApplyModifiedProperties();
         }
         private bool IsConstantValueMultiline(SerializedProperty property)
@@ -94,7 +92,7 @@ namespace ScriptableObjectArchitecture.Editor
                     position.height = GenericPropertyDrawer.GetHeight(constantValue, ValueType);
 
                     GenericPropertyDrawer.DrawPropertyDrawer(position, constantValue, ValueType);
-                }                
+                }
             }
             else
             {
@@ -119,7 +117,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private int ResetIndent()
         {
-            // Store old indent level and set it to 0, the PrefixLabel takes care of it
+            // PrefixLabel applies the indent, so set the indent level to 0 and return the old one.
             int indent = EditorGUI.indentLevel;
             EditorGUI.indentLevel = 0;
 
@@ -150,12 +148,12 @@ namespace ScriptableObjectArchitecture.Editor
 
             return buttonRect;
         }
-        
+
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
         {
             SerializedProperty useConstant = property.FindPropertyRelative(USE_CONSTANT_VALUE_PROPERTY_NAME);
             SerializedProperty constantValue = property.FindPropertyRelative(CONSTANT_VALUE_PROPERTY_NAME);
-            
+
             if (useConstant.boolValue)
             {
                 if (IsConstantValueMultiline(constantValue))
@@ -170,7 +168,7 @@ namespace ScriptableObjectArchitecture.Editor
 
             return EditorGUIUtility.singleLineHeight;
         }
-        
+
         static class Styles
         {
             static Styles()

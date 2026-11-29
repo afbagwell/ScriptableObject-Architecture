@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScriptableObjectArchitecture
@@ -12,5 +12,5 @@ namespace ScriptableObjectArchitecture
         order = SOArchitecture_Utility.ASSET_MENU_ORDER_COLLECTIONS + 1)]
     public class ObjectVariable : BaseVariable<Object, ObjectEvent>
     {
-    } 
+    }
 }

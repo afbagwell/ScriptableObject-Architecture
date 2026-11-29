@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -62,5 +62,5 @@ namespace ScriptableObjectArchitecture.Editor
         {
             return property.propertyType == SerializedPropertyType.Generic;
         }
-    } 
+    }
 }

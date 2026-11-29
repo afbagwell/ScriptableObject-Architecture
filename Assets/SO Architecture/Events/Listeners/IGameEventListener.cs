@@ -1,4 +1,4 @@
-﻿namespace ScriptableObjectArchitecture
+namespace ScriptableObjectArchitecture
 {
     public interface IGameEventListener<T>
     {
@@ -7,5 +7,5 @@
     public interface IGameEventListener
     {
         void OnEventRaised();
-    } 
+    }
 }

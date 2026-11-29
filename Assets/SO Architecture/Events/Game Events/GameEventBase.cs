@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using System.Collections.Generic;
 
 namespace ScriptableObjectArchitecture
@@ -75,9 +75,8 @@ namespace ScriptableObjectArchitecture
         }
 
         /// <summary>
-        /// Calls every item, newest first, from a snapshot of the list. A callback may add or remove
-        /// listeners (e.g. by disabling their GameObject): each item is called at most once, items
-        /// removed during the raise are skipped, and items added during it wait for the next raise.
+        /// Calls each item once, newest first, from a snapshot of the list.
+        /// A callback may add or remove listeners (for example, by disabling their GameObject). Removed items are skipped, and added items wait for the next raise.
         /// The snapshot comes from a pool, so a raise allocates nothing. Pass non-capturing lambdas.
         /// </summary>
         protected static void InvokeAll<TItem, TArg>(List<TItem> list, TArg arg, System.Action<TItem, TArg> invoke)
@@ -128,5 +127,5 @@ namespace ScriptableObjectArchitecture
             _listeners.RemoveRange(0, _listeners.Count);
             _actions.RemoveRange(0, _actions.Count);
         }
-    } 
+    }
 }

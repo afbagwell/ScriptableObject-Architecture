@@ -1,4 +1,4 @@
-﻿using UnityEditor;
+using UnityEditor;
 using UnityEngine;
 
 namespace ScriptableObjectArchitecture.Editor
@@ -15,5 +15,5 @@ namespace ScriptableObjectArchitecture.Editor
                 Target.Raise();
             }
         }
-    } 
+    }
 }

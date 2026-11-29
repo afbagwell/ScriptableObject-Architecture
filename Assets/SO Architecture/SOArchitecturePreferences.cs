@@ -6,9 +6,8 @@ using UnityEngine;
 namespace ScriptableObjectArchitecture
 {
     /// <summary>
-    /// An editor class for managing project and user preferences for the SOArchitecture library. This is kept
-    /// in the runtime assembly for the purpose of enabling editor-only additional features when playing such as
-    /// gizmos and debugging.
+    /// Project and user preferences for the SOArchitecture library.
+    /// It is in the runtime assembly so that editor-only debug features (gizmos, stack traces) can run in Play mode.
     /// </summary>
     public static class SOArchitecturePreferences
     {
@@ -53,16 +52,13 @@ namespace ScriptableObjectArchitecture
         private const string PROJECT_REFERENCES_HEADER = "Project Preferences";
 
         private const string CODE_GEN_DIRECTORY_LABEL = "Code Generation Output Directory";
-        private const string CODE_GEN_DIRECTORY_DESCRIPTION
-            = "The directory where the output of code generation will write to.";
+        private const string CODE_GEN_DIRECTORY_DESCRIPTION = "The directory where the output of code generation will write to.";
 
         private const string ALLOW_OVERWRITE_LABEL = "Allow Code Generation to Overwrite";
-        private const string ALLOW_OVERWRITE_DESCRIPTION =
-            "Allow newly generated code files to overwrite existing ones.";
+        private const string ALLOW_OVERWRITE_DESCRIPTION = "Allow newly generated code files to overwrite existing ones.";
 
         private const string ASSET_MENU_ORDER_LABEL = "Create Asset Menu Order";
-        private const string ASSET_MENU_ORDER_DESCRIPTION =
-            "This determines the order in which the CreateAsset Context Menu will be placed into.";
+        private const string ASSET_MENU_ORDER_DESCRIPTION = "This determines the order in which the CreateAsset Context Menu will be placed into.";
 
         private static readonly GUILayoutOption MAX_WIDTH;
 
@@ -122,7 +118,6 @@ namespace ScriptableObjectArchitecture
 
             GUI.changed = false;
 
-            // Code Generation Target Directory
             EditorGUILayout.HelpBox(CODE_GEN_DIRECTORY_DESCRIPTION, MessageType.Info);
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -131,7 +126,6 @@ namespace ScriptableObjectArchitecture
                 settings.CodeGenerationTargetDirectory = directory;
             }
 
-            // Code Generation Allow Overwrite
             EditorGUILayout.HelpBox(ALLOW_OVERWRITE_DESCRIPTION, MessageType.Info);
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -140,7 +134,6 @@ namespace ScriptableObjectArchitecture
                 settings.CodeGenerationAllowOverwrite = newOverwrite;
             }
 
-            // Default Create Asset Menu Order
             EditorGUILayout.HelpBox(ASSET_MENU_ORDER_DESCRIPTION, MessageType.Info);
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -159,7 +152,6 @@ namespace ScriptableObjectArchitecture
         {
             EditorGUILayout.LabelField(USER_PREFERENCES_HEADER, EditorStyles.boldLabel);
 
-            // Draw Event Gizmo
             var drawEventPref = GetBoolPref(DRAW_EVENT_GIZMOS_PREF, DRAW_EVENT_GIZMOS_DEFAULT);
 
             GUI.changed = false;
@@ -170,10 +162,7 @@ namespace ScriptableObjectArchitecture
                 _areGizmosEnabled = drawEventPref;
             }
 
-            // Enable Debug
-            EditorGUILayout.HelpBox("This will enable debug features for troubleshooting purposes such as " +
-                                    "game events collecting stack traces. This will decrease performance " +
-                                    "in-editor.", MessageType.Info);
+            EditorGUILayout.HelpBox("This will enable debug features for troubleshooting purposes such as game events collecting stack traces. This will decrease performance in-editor.", MessageType.Info);
             var enableDebugPref = GetBoolPref(ENABLE_DEBUG_PREF, ENABLE_DEBUG_DEFAULT);
 
             GUI.changed = false;
@@ -186,11 +175,8 @@ namespace ScriptableObjectArchitecture
         }
 
         /// <summary>
-        /// Returns the current bool preference; if none exists, the default is set and returned.
+        /// Returns the bool preference. If it does not exist, sets it to the default value first.
         /// </summary>
-        /// <param name="key"></param>
-        /// <param name="defaultValue"></param>
-        /// <returns></returns>
         private static bool GetBoolPref(string key, bool defaultValue)
         {
             if (!EditorPrefs.HasKey(key))

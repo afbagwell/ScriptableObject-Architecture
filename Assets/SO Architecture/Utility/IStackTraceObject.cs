@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace ScriptableObjectArchitecture
 {
@@ -8,5 +8,5 @@ namespace ScriptableObjectArchitecture
 
         void AddStackTrace();
         void AddStackTrace(object value);
-    } 
+    }
 }

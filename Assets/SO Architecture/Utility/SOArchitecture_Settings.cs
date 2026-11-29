@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -43,8 +43,7 @@ namespace ScriptableObjectArchitecture
 
             string settingsPath = AssetDatabase.GUIDToAssetPath(settingsGUIDs[0]);
 
-            // Returning null here would make the caller create a new asset, replacing any settings
-            // already at the default path, so use the first one found.
+            // If there is more than one, use the first. Returning null would make the caller create a new asset over the settings at the default path.
             if(settingsGUIDs.Length > 1)
             {
                 Debug.LogWarning("Found more than one instance of SOArchitecture_Settings, you've probably created several SOA settings objects." +
@@ -66,8 +65,7 @@ namespace ScriptableObjectArchitecture
 
             Selection.activeObject = newSettings;
 
-            Debug.LogWarning("No SOArchitecture_Settings asset found! " +
-                "Created new one at asset root, feel free to move it wherever you please in your project.", newSettings);
+            Debug.LogWarning("No SOArchitecture_Settings asset found! Created new one at asset root, feel free to move it wherever you please in your project.", newSettings);
 
             return newSettings;
 #else

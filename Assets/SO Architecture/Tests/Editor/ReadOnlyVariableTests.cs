@@ -9,8 +9,7 @@ namespace ScriptableObjectArchitecture.Tests
     internal static class TestVariables
     {
         /// <summary>
-        /// Creates an IntVariable with its serialized fields set through SerializedObject, since
-        /// most of them are private.
+        /// Creates an IntVariable and sets its private serialized fields through SerializedObject.
         /// </summary>
         public static IntVariable CreateInt(int value, bool readOnly = false, bool useDefault = false, int defaultValue = 0,
             bool clamped = false, int min = 0, int max = 0)
@@ -29,7 +28,7 @@ namespace ScriptableObjectArchitecture.Tests
         }
     }
 
-    // Fix 4: read-only blocks writes from game code, but not the variable's own upkeep.
+    // Read-only blocks writes from game code, but not the variable's own upkeep.
     public class ReadOnlyVariableTests
     {
         [Test]

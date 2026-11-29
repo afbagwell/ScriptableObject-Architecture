@@ -1,4 +1,4 @@
-﻿namespace ScriptableObjectArchitecture
+namespace ScriptableObjectArchitecture
 {
     public static class SOArchitecture_Utility
     {

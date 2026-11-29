@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace ScriptableObjectArchitecture
 {
@@ -92,6 +92,6 @@ namespace ScriptableObjectArchitecture
         }
     }
 
-    //Can't get property drawer to work with generic arguments
-    public abstract class BaseReference { } 
+    // Non-generic base, so that one property drawer can target all reference types.
+    public abstract class BaseReference { }
 }

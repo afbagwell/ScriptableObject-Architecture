@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -19,5 +19,5 @@ namespace ScriptableObjectArchitecture.Editor
         {
             EditorGUILayout.PropertyField(iterator, GUIContent.none);
         }
-    } 
+    }
 }

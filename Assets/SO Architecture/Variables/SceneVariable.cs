@@ -8,8 +8,7 @@ namespace ScriptableObjectArchitecture
     public class SceneInfoEvent : UnityEvent<SceneInfo> { }
 
     /// <summary>
-    /// <see cref="SceneVariable"/> is a scriptable constant variable whose scene values are assigned at
-    /// edit-time by assigning a <see cref="UnityEditor.SceneAsset"/> instance to it.
+    /// A constant variable. Its scene values are set in the Editor when a <see cref="UnityEditor.SceneAsset"/> is assigned to it.
     /// </summary>
     [CreateAssetMenu(
         fileName = "SceneVariable.asset",
@@ -29,8 +28,7 @@ namespace ScriptableObjectArchitecture
         {
             get
             {
-                // A scene variable is essentially a constant for edit-time modification only; there is not
-                // any kind of expectation for a user to be able to set this at runtime.
+                // A scene variable is a constant that is set only in the Editor, never at runtime.
                 return true;
             }
         }

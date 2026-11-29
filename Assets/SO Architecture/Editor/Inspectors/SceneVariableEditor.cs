@@ -1,4 +1,4 @@
-﻿using UnityEditor;
+using UnityEditor;
 using UnityEngine;
 
 namespace ScriptableObjectArchitecture.Editor
@@ -7,12 +7,9 @@ namespace ScriptableObjectArchitecture.Editor
     internal sealed class SceneVariableEditor : BaseVariableEditor
     {
         // UI
-        private const string SCENE_NOT_ASSIGNED_WARNING = "Please assign a scene as the current serialized values for " +
-                                             "the scene do not resolve to an asset in the project.";
-        private const string SCENE_NOT_IN_BUILD_SETTINGS_WARNING =
-            "Scene assigned is not currently in the Build Settings";
-        private const string SCENE_NOT_ENABLED_IN_BUILD_SETTINGS_WARNING =
-            "Scene assigned is present in build settings, but not enabled.";
+        private const string SCENE_NOT_ASSIGNED_WARNING = "Please assign a scene as the current serialized values for the scene do not resolve to an asset in the project.";
+        private const string SCENE_NOT_IN_BUILD_SETTINGS_WARNING = "Scene assigned is not currently in the Build Settings";
+        private const string SCENE_NOT_ENABLED_IN_BUILD_SETTINGS_WARNING = "Scene assigned is present in build settings, but not enabled.";
 
         // Serialized Properties
         private const string SCENE_INFO_PROPERTY = "_value";

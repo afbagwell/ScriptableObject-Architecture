@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace ScriptableObjectArchitecture
 {
@@ -7,5 +7,5 @@ namespace ScriptableObjectArchitecture
     {
         public ObjectReference() : base() { }
         public ObjectReference(Object value) : base(value) { }
-    } 
+    }
 }

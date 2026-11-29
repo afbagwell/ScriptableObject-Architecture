@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -19,8 +19,7 @@ where TResponse : UnityEvent<TType>, new()
         private TEvent _previouslyRegisteredEvent = default(TEvent);
         [SerializeField]
         private TEvent _event = default(TEvent);
-        // Created here because Unity only fills serialized fields when it loads an object, so a
-        // listener added with AddComponent would otherwise have a null response.
+        // Unity fills serialized fields only when it loads an object. Create it here so AddComponent does not leave a null response.
         [SerializeField]
         private TResponse _response = new TResponse();
 
@@ -300,5 +299,5 @@ where TResponse : UnityEvent<TType>, new()
             public string FunctionName;
         }
 #endif
-    } 
+    }
 }

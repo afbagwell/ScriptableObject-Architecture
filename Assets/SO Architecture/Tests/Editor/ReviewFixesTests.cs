@@ -7,7 +7,7 @@ using UnityEngine.TestTools;
 
 namespace ScriptableObjectArchitecture.Tests
 {
-    // Fix 1: Raise must survive a listener that removes other listeners.
+    // Raise must survive a listener that removes other listeners.
     public class RaiseWhileListenersChangeTests
     {
         private class Listener : IGameEventListener
@@ -79,7 +79,7 @@ namespace ScriptableObjectArchitecture.Tests
         }
     }
 
-    // Fix 2: stack traces are capped, and listeners respect the Enable Debug preference.
+    // Stack traces are capped, and listeners respect the Enable Debug preference.
     public class StackTraceLimitTests
     {
         private const string DebugPref = "SOArchitecture.EnableDebug";
@@ -109,7 +109,7 @@ namespace ScriptableObjectArchitecture.Tests
             SetCachedDebug(enabled);
         }
 
-        // The preference is cached after the fix; keep the cache in step with the pref.
+        // The preference is cached, so keep the cache in step with EditorPrefs.
         private static void SetCachedDebug(bool? value)
         {
             FieldInfo cache = typeof(SOArchitecturePreferences)
@@ -159,17 +159,16 @@ namespace ScriptableObjectArchitecture.Tests
         }
     }
 
-    // Fix 3: values changed during play mode are put back when play mode ends.
-    // Assets are reloaded by path after every yield, because entering play mode may reload scripts.
+    // Values changed in Play mode are restored when Play mode ends.
+    // Assets are reloaded by path after every yield, because entering Play mode can reload scripts.
     public class PlayModeRestoreTests
     {
         private const string Folder = "Assets/SOA_PlayModeRestoreTestTemp";
         private const string VariablePath = Folder + "/Variable.asset";
         private const string CollectionPath = Folder + "/Collection.asset";
 
-        // The test framework runs SetUp again after the script reload that entering play mode
-        // causes. So SetUp must not redo its work mid-test: the original settings are kept in
-        // SessionState (which survives the reload) and the assets are only created once.
+        // The Test Framework runs SetUp again after the script reload that entering Play mode causes.
+        // So SetUp must not do its work again mid-test: the original settings are kept in SessionState (which survives the reload), and the assets are created only once.
         private const string OldEnabledKey = "SOArchitecture.Tests.OldEnterPlayModeOptionsEnabled";
         private const string OldOptionsKey = "SOArchitecture.Tests.OldEnterPlayModeOptions";
 
@@ -206,9 +205,8 @@ namespace ScriptableObjectArchitecture.Tests
 
             AssetDatabase.SaveAssets();
 
-            // In a real project the open scene references these assets, so they stay loaded across
-            // play sessions. Nothing references them here, so without this flag Unity may unload
-            // them and reload them from disk, which would hide the bug this test is for.
+            // In a real project the open scene references these assets, so they stay loaded across Play sessions.
+            // Here nothing references them. Without this flag Unity can unload them and load them again from disk, which would hide the bug that this test checks for.
             variable.hideFlags |= HideFlags.DontUnloadUnusedAsset;
             collection.hideFlags |= HideFlags.DontUnloadUnusedAsset;
         }

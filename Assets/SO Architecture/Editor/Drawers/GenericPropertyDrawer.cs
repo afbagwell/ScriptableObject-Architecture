@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -78,7 +78,7 @@ namespace ScriptableObjectArchitecture.Editor
                     EditorUtility.SetDirty(property.serializedObject.targetObject);
                 }
             }
-            
+
         }
         private static void DrawPropertyDrawerInternal(IPropertyDrawIterator iter)
         {

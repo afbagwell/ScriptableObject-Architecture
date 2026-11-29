@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScriptableObjectArchitecture
@@ -32,5 +32,5 @@ namespace ScriptableObjectArchitecture
         {
             return Mathf.Abs(a - b) < Mathf.Epsilon;
         }
-    } 
+    }
 }

@@ -1,4 +1,4 @@
-﻿using UnityEditor;
+using UnityEditor;
 using UnityEditor.AnimatedValues;
 using UnityEngine;
 
@@ -121,19 +121,16 @@ namespace ScriptableObjectArchitecture.Editor
         {
             EditorGUILayout.LabelField("Information", EditorStyles.boldLabel);
 
-            // Type name.
             _typeName = EditorGUILayout.TextField(new GUIContent("Type Name", "Case sensitive, ensure exact match with actual type name"), _typeName);
 
             if (string.IsNullOrEmpty(_typeName))
                 EditorGUILayout.HelpBox("Please fill out the Type Name", MessageType.Error);
 
-            // Namespace
             _namespace = EditorGUILayout.TextField(new GUIContent("Namespace", "Case sensitive, ensure exact match with actual namespace"), _namespace);
 
             if (string.IsNullOrEmpty(_namespace))
                 EditorGUILayout.HelpBox("Please fill out the Namespace", MessageType.Error);
 
-            // Menu name.
             _menuAnim.target = RequiresMenu();
             EditorGUILayout.BeginFadeGroup(_menuAnim.faded);
 
@@ -142,13 +139,11 @@ namespace ScriptableObjectArchitecture.Editor
 
             EditorGUILayout.EndFadeGroup();
 
-            // Order.
             _order = EditorGUILayout.IntField(new GUIContent("Order", "Use default if unsure"), _order);
         }
         /// <summary>
-        /// Polls the currently selected state types to determine whether any require menus
+        /// Returns true if a selected type needs a menu name.
         /// </summary>
-        /// <returns></returns>
         private bool RequiresMenu()
         {
             for (int i = 0; i < SO_CodeGenerator.TYPE_COUNT; i++)
@@ -160,7 +155,7 @@ namespace ScriptableObjectArchitecture.Editor
             return false;
         }
         /// <summary>
-        /// Given an index, polls the dependency graph, and returns whether anyone is depending on it
+        /// Returns true if a selected type depends on the type at this index.
         /// </summary>
         private bool IsDepending(int index)
         {

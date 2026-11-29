@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEditor;
@@ -43,7 +43,7 @@ namespace ScriptableObjectArchitecture.Editor
                 if (iterator.propertyType == SerializedPropertyType.Generic)
                     nextVisible = iterator.NextVisible(true);
             }
-            
+
             return nextVisible && CanDraw();
         }
         public virtual void End()

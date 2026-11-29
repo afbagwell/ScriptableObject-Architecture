@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.AnimatedValues;
 using UnityEngine;
@@ -56,7 +56,7 @@ namespace ScriptableObjectArchitecture.Editor
 
             if (Event.current.type == EventType.Repaint)
             {
-                //This is necessary due to Unity's retarded handling of events - https://answers.unity.com/questions/515197/how-to-use-guilayoututilitygetrect-properly.html
+                // GetRect returns a dummy rect in Layout events, so keep only the Repaint rect. See https://answers.unity.com/questions/515197/how-to-use-guilayoututilitygetrect-properly.html
                 _stackTraceRect = rect;
 
                 Rect boxRect = _stackTraceRect;

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -11,14 +11,9 @@ namespace ScriptableObjectArchitecture
     public abstract class SOArchitectureBaseObject : ScriptableObject
     {
 #if UNITY_EDITOR
-        // In the editor an asset stays in memory between play sessions, so without this a value
-        // changed while playing would still be there the next time Play is pressed, while a build
-        // starts from the saved value. Subclasses that hold runtime state call
-        // StartPlayModeRestore() from OnEnable and StopPlayModeRestore() from OnDisable: the asset's
-        // serialized state is saved when play starts and put back when play stops.
-        //
-        // The snapshot lives in SessionState, not in a field, because entering play mode reloads
-        // scripts and that reload does not keep an asset's non-serialized fields.
+        // In the Editor an asset stays in memory between Play sessions. Without a restore, a value changed in Play mode is still there at the next Play, but a build starts from the saved value.
+        // Subclasses that hold runtime state call StartPlayModeRestore() from OnEnable and StopPlayModeRestore() from OnDisable. The serialized state is saved when Play starts and restored when Play stops.
+        // The snapshot is in SessionState, not in a field, because the script reload on entering Play mode clears non-serialized fields.
 
         private string PlayModeSnapshotKey { get { return "SOArchitecture.PlayModeSnapshot." + GetInstanceID(); } }
 
@@ -29,8 +24,7 @@ namespace ScriptableObjectArchitecture
             if (Application.isPlaying)
                 SavePlayModeSnapshot();
 
-            // Subscribe even if not yet an asset: the Create menu calls CreateInstance (which runs
-            // OnEnable) before the asset is saved. Persistence is checked when play starts.
+            // Subscribe even if this is not an asset yet: the Create menu calls CreateInstance (which runs OnEnable) before it saves the asset. Persistence is checked when Play starts.
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
             EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
         }

@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -96,8 +96,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private static string FindTemplatePath(string templateName)
         {
-            // FindAssets matches names by substring ("GameEventTemplate" also finds
-            // "GameEventListenerTemplate"), so keep only the exact file name.
+            // FindAssets matches part of a name ("GameEventTemplate" also finds "GameEventListenerTemplate"), so keep only the exact file name.
             foreach (string guid in AssetDatabase.FindAssets(templateName))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);

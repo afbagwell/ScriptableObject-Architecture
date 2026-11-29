@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace ScriptableObjectArchitecture
@@ -6,5 +6,5 @@ namespace ScriptableObjectArchitecture
     [System.Serializable]
     public class ObjectUnityEvent : UnityEvent<Object>
     {
-    } 
+    }
 }

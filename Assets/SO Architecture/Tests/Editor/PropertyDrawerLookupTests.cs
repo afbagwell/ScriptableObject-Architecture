@@ -5,7 +5,7 @@ using UnityEditor;
 
 namespace ScriptableObjectArchitecture.Tests
 {
-    // Fix 7: drawers are found through TypeCache, in any assembly.
+    // Drawers are found through TypeCache, in any assembly.
     public class PropertyDrawerLookupTests
     {
         [Serializable] public class DrawnType { }

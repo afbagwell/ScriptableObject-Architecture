@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace ScriptableObjectArchitecture
 {
@@ -8,11 +8,8 @@ namespace ScriptableObjectArchitecture
     internal static class QuaternionExtensions
     {
         /// <summary>
-        /// Returns a <see cref="Vector4"/> instance where the component values are equal to this
-        /// <see cref="Quaternion"/>'s components.
+        /// Returns a <see cref="Vector4"/> with the same component values as this <see cref="Quaternion"/>.
         /// </summary>
-        /// <param name="quaternion"></param>
-        /// <returns></returns>
         public static Vector4 ToVector4(this Quaternion quaternion)
         {
             return new Vector4(quaternion.x, quaternion.y, quaternion.z, quaternion.w);

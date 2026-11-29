@@ -1,0 +1,2 @@
+*.cs text eol=lf
+**/Templates/*Template text eol=lf

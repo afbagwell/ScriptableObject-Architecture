@@ -6,8 +6,7 @@ using UnityEngine;
 
 namespace ScriptableObjectArchitecture.Tests
 {
-    // Fix 6: templates are found through the AssetDatabase, and the output folder setting is read
-    // on every Generate call instead of once per script reload.
+    // Templates are found through the AssetDatabase, and the output folder setting is read on every Generate call.
     public class CodeGeneratorTests
     {
         private const string TempFolderName = "SOA_CodeGenTestTemp";
@@ -22,8 +21,7 @@ namespace ScriptableObjectArchitecture.Tests
         {
             AssetDatabase.CreateFolder("Assets", TempFolderName);
 
-            // Use the project's settings asset if it has one; otherwise make a temporary one, so the
-            // test doesn't leave a new settings asset at the root of Assets.
+            // Use the project's settings asset if there is one. If not, make a temporary one, so the test does not leave a new settings asset in the Assets root.
             if (AssetDatabase.FindAssets("t:SOArchitecture_Settings").Length == 0)
                 AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<SOArchitecture_Settings>(), TempFolder + "/Settings.asset");
 
