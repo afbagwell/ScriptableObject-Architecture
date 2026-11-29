@@ -46,10 +46,5 @@ namespace ScriptableObjectArchitecture.Editor
             EditorGUILayout.Space();
             EditorGUILayout.Space();
         }
-
-        public override bool RequiresConstantRepaint()
-        {
-            return true;
-        }
     }
 }
