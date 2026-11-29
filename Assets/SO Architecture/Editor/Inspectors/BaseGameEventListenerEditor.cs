@@ -60,7 +60,7 @@ namespace ScriptableObjectArchitecture.Editor
             {
                 EditorGUILayout.PropertyField(_enableDebug, new GUIContent("Enable Gizmo Debugging"));
 
-                using (new EditorGUI.DisabledGroupScope(_enableDebug.boolValue))
+                using (new EditorGUI.DisabledGroupScope(!_enableDebug.boolValue))
                 {
                     EditorGUILayout.PropertyField(_debugColor, new GUIContent("Debug Color", "Color used to draw debug gizmos in the scene"));
                 }
