@@ -47,7 +47,7 @@ namespace ScriptableObjectArchitecture
         }
 
         /// <summary>
-        /// Returns the index of the scene in the build settings; if not present, -1 will be returned instead.
+        /// Returns the build index of the scene, as used by SceneManager.LoadScene. Disabled scenes in the build settings are not counted. If the scene is not in the build settings, returns -1.
         /// </summary>
         public int SceneIndex
         {
@@ -108,15 +108,19 @@ namespace ScriptableObjectArchitecture
                 var sceneAssetGUID = UnityEditor.AssetDatabase.AssetPathToGUID(sceneAssetPath);
                 var scenes = UnityEditor.EditorBuildSettings.scenes;
 
+                // The build index counts only enabled scenes.
                 SceneIndex = -1;
+                var buildIndex = 0;
                 for (var i = 0; i < scenes.Length; i++)
                 {
                     if (scenes[i].guid.ToString() == sceneAssetGUID)
                     {
-                        SceneIndex = i;
+                        SceneIndex = buildIndex;
                         IsSceneEnabled = scenes[i].enabled;
                         break;
                     }
+                    if (scenes[i].enabled)
+                        buildIndex++;
                 }
             }
             #endif

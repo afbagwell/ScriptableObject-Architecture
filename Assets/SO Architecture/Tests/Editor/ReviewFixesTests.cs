@@ -108,6 +108,59 @@ namespace ScriptableObjectArchitecture.Tests
         }
     }
 
+    // A SceneVariable gives the scene's build index, which counts only enabled scenes.
+    public class SceneVariableBuildIndexTests
+    {
+        private const string Folder = "Assets/SOA_SceneIndexTestTemp";
+        private const string SourceScene = "Assets/SO Architecture/Examples/Scenes/Example #01 - References.unity";
+        private const string DisabledScenePath = Folder + "/Disabled.unity";
+        private const string EnabledScenePath = Folder + "/Enabled.unity";
+
+        private EditorBuildSettingsScene[] _oldScenes;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _oldScenes = EditorBuildSettings.scenes;
+            AssetDatabase.CreateFolder("Assets", "SOA_SceneIndexTestTemp");
+            Assert.IsTrue(AssetDatabase.CopyAsset(SourceScene, DisabledScenePath));
+            Assert.IsTrue(AssetDatabase.CopyAsset(SourceScene, EnabledScenePath));
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            EditorBuildSettings.scenes = _oldScenes;
+            AssetDatabase.DeleteAsset(Folder);
+        }
+
+        [Test]
+        public void SceneIndex_SkipsDisabledScenesBeforeIt()
+        {
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(DisabledScenePath, false),
+                new EditorBuildSettingsScene(EnabledScenePath, true),
+            };
+            var variable = ScriptableObject.CreateInstance<SceneVariable>();
+            try
+            {
+                var so = new SerializedObject(variable);
+                so.FindProperty("_value._sceneName").stringValue = EnabledScenePath;
+                so.ApplyModifiedPropertiesWithoutUndo();
+
+                variable.Value.OnBeforeSerialize();
+
+                Assert.AreEqual(0, variable.Value.SceneIndex);
+                Assert.IsTrue(variable.Value.IsSceneEnabled);
+            }
+            finally
+            {
+                Object.DestroyImmediate(variable);
+            }
+        }
+    }
+
     // Stack traces are capped, and listeners respect the Enable Debug preference.
     public class StackTraceLimitTests
     {
