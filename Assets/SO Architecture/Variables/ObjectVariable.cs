@@ -4,7 +4,7 @@ using UnityEngine.Events;
 namespace ScriptableObjectArchitecture
 {
     [System.Serializable]
-    public class ObjectEvent : UnityEvent<Object> {  }
+    public class ObjectEvent : UnityEvent<Object> { }
 
     [CreateAssetMenu(
         fileName = "ObjectVariable.asset",

@@ -14,7 +14,9 @@ namespace ScriptableObjectArchitecture.Examples
         private void Start()
         {
             if (_resetOnStartup)
+            {
                 Health.Value = _startingHealth.Value;
+            }
         }
     }
 }

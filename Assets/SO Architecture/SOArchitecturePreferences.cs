@@ -20,7 +20,9 @@ namespace ScriptableObjectArchitecture
             get
             {
                 if (!_isDebugEnabled.HasValue)
+                {
                     _isDebugEnabled = GetBoolPref(ENABLE_DEBUG_PREF, ENABLE_DEBUG_DEFAULT);
+                }
 
                 return _isDebugEnabled.Value;
             }
@@ -35,7 +37,9 @@ namespace ScriptableObjectArchitecture
             get
             {
                 if (!_areGizmosEnabled.HasValue)
+                {
                     _areGizmosEnabled = GetBoolPref(DRAW_EVENT_GIZMOS_PREF, DRAW_EVENT_GIZMOS_DEFAULT);
+                }
 
                 return _areGizmosEnabled.Value;
             }
@@ -60,11 +64,11 @@ namespace ScriptableObjectArchitecture
         private const string ASSET_MENU_ORDER_LABEL = "Create Asset Menu Order";
         private const string ASSET_MENU_ORDER_DESCRIPTION = "This determines the order in which the CreateAsset Context Menu will be placed into.";
 
-        private static readonly GUILayoutOption MAX_WIDTH;
+        private static readonly GUILayoutOption _maxWidth;
 
 #if UNITY_2018_3_OR_NEWER
         // Searchable Fields
-        private static readonly string[] KEYWORDS =
+        private static readonly string[] _keywords =
         {
             "Scriptable",
             "Architecture"
@@ -80,7 +84,7 @@ namespace ScriptableObjectArchitecture
 
         static SOArchitecturePreferences()
         {
-            MAX_WIDTH = GUILayout.MaxWidth(200f);
+            _maxWidth = GUILayout.MaxWidth(200f);
         }
 
 #if UNITY_2018_3_OR_NEWER
@@ -90,7 +94,7 @@ namespace ScriptableObjectArchitecture
             return new SettingsProvider(PROJECT_TITLE_PATH, SettingsScope.Project)
             {
                 guiHandler = DrawProjectGUI,
-                keywords = KEYWORDS
+                keywords = _keywords
             };
         }
 
@@ -100,7 +104,7 @@ namespace ScriptableObjectArchitecture
             return new SettingsProvider(PREFERENCES_TITLE_PATH, SettingsScope.User)
             {
                 guiHandler = DrawPersonalPrefsGUI,
-                keywords = KEYWORDS
+                keywords = _keywords
             };
         }
 #endif
@@ -114,14 +118,14 @@ namespace ScriptableObjectArchitecture
         {
             EditorGUILayout.LabelField(PROJECT_REFERENCES_HEADER, EditorStyles.boldLabel);
 
-            var settings = SOArchitecture_Settings.Instance;
+            SOArchitecture_Settings settings = SOArchitecture_Settings.Instance;
 
             GUI.changed = false;
 
             EditorGUILayout.HelpBox(CODE_GEN_DIRECTORY_DESCRIPTION, MessageType.Info);
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.LabelField(new GUIContent(CODE_GEN_DIRECTORY_LABEL), MAX_WIDTH);
+                EditorGUILayout.LabelField(new GUIContent(CODE_GEN_DIRECTORY_LABEL), _maxWidth);
                 var directory = EditorGUILayout.TextField(settings.CodeGenerationTargetDirectory);
                 settings.CodeGenerationTargetDirectory = directory;
             }
@@ -129,7 +133,7 @@ namespace ScriptableObjectArchitecture
             EditorGUILayout.HelpBox(ALLOW_OVERWRITE_DESCRIPTION, MessageType.Info);
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.LabelField(new GUIContent(ALLOW_OVERWRITE_LABEL), MAX_WIDTH);
+                EditorGUILayout.LabelField(new GUIContent(ALLOW_OVERWRITE_LABEL), _maxWidth);
                 var newOverwrite = EditorGUILayout.Toggle(settings.CodeGenerationAllowOverwrite);
                 settings.CodeGenerationAllowOverwrite = newOverwrite;
             }
@@ -137,7 +141,7 @@ namespace ScriptableObjectArchitecture
             EditorGUILayout.HelpBox(ASSET_MENU_ORDER_DESCRIPTION, MessageType.Info);
             using (new EditorGUILayout.HorizontalScope())
             {
-                EditorGUILayout.LabelField(ASSET_MENU_ORDER_LABEL, MAX_WIDTH);
+                EditorGUILayout.LabelField(ASSET_MENU_ORDER_LABEL, _maxWidth);
                 var newMenuOrder = EditorGUILayout.IntField(settings.DefaultCreateAssetMenuOrder);
                 settings.DefaultCreateAssetMenuOrder = newMenuOrder;
             }

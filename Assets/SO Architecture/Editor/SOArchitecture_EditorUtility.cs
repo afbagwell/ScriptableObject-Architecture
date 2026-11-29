@@ -49,18 +49,24 @@ namespace ScriptableObjectArchitecture.Editor
         public static bool HasPropertyDrawer(Type type)
         {
             if (HasBuiltinPropertyDrawer(type))
+            {
                 return true;
+            }
 
             // Static, so a script reload (the only way drawers change) rebuilds it.
             if (_propertyDrawerGraph == null)
+            {
                 _propertyDrawerGraph = new PropertyDrawerGraph();
+            }
 
             return _propertyDrawerGraph.HasPropertyDrawer(type);
         }
         private static bool HasBuiltinPropertyDrawer(Type type)
         {
             if (type.IsPrimitive || type == typeof(string) || IsFromUnityAssembly(type))
+            {
                 return true;
+            }
 
             return false;
         }
@@ -70,12 +76,12 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private static Texture2D CreateTexture(int width, int height, Color col)
         {
-            Color[] pix = new Color[width * height];
+            var pix = new Color[width * height];
             for (int i = 0; i < pix.Length; ++i)
             {
                 pix[i] = col;
             }
-            Texture2D result = new Texture2D(width, height);
+            var result = new Texture2D(width, height);
             result.SetPixels(pix);
             result.Apply();
             return result;
@@ -86,8 +92,8 @@ namespace ScriptableObjectArchitecture.Editor
         /// </summary>
         private class PropertyDrawerGraph
         {
-            private readonly HashSet<Type> _supportedTypes = new HashSet<Type>();
-            private readonly List<Type> _supportedInheritedTypes = new List<Type>();
+            private readonly HashSet<Type> _supportedTypes = new();
+            private readonly List<Type> _supportedInheritedTypes = new();
 
             public PropertyDrawerGraph()
             {
@@ -98,12 +104,16 @@ namespace ScriptableObjectArchitecture.Editor
                 {
                     foreach (CustomPropertyDrawer attribute in drawer.GetCustomAttributes(typeof(CustomPropertyDrawer), false))
                     {
-                        Type targetType = (Type)typeField.GetValue(attribute);
+                        var targetType = (Type)typeField.GetValue(attribute);
 
                         if ((bool)useForChildrenField.GetValue(attribute))
+                        {
                             _supportedInheritedTypes.Add(targetType);
+                        }
                         else
+                        {
                             _supportedTypes.Add(targetType);
+                        }
                     }
                 }
             }
@@ -111,12 +121,16 @@ namespace ScriptableObjectArchitecture.Editor
             public bool HasPropertyDrawer(Type type)
             {
                 if (_supportedTypes.Contains(type))
+                {
                     return true;
+                }
 
                 foreach (Type inheritedSupportedType in _supportedInheritedTypes)
                 {
                     if (type == inheritedSupportedType || type.IsSubclassOf(inheritedSupportedType))
+                    {
                         return true;
+                    }
                 }
 
                 return false;

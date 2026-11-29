@@ -9,25 +9,25 @@ namespace ScriptableObjectArchitecture.Editor
     {
         public BasePropertyDrawIterator(SerializedProperty property, bool drawLabel) : base(property)
         {
-            this.drawLabel = drawLabel;
-            this.startIndentLevel = EditorGUI.indentLevel;
-            this.startDepth = iterator.depth;
+            _drawLabel = drawLabel;
+            _startIndentLevel = EditorGUI.indentLevel;
+            _startDepth = _iterator.depth;
         }
 
-        protected readonly bool drawLabel;
-        protected readonly int startIndentLevel;
-        protected readonly int startDepth;
+        protected readonly bool _drawLabel;
+        protected readonly int _startIndentLevel;
+        protected readonly int _startDepth;
 
         protected abstract void DrawProperty();
         protected abstract void DrawPropertyWithLabel();
 
         public virtual void Draw()
         {
-            EditorGUI.indentLevel = GetIndent(iterator.depth);
+            EditorGUI.indentLevel = GetIndent(_iterator.depth);
 
-            if (IsCustom(iterator))
+            if (IsCustom(_iterator))
             {
-                if (drawLabel)
+                if (_drawLabel)
                 {
                     DrawPropertyWithLabel();
                 }
@@ -38,7 +38,7 @@ namespace ScriptableObjectArchitecture.Editor
             }
             else
             {
-                if(drawLabel)
+                if (_drawLabel)
                 {
                     DrawPropertyWithLabel();
                 }
@@ -52,11 +52,11 @@ namespace ScriptableObjectArchitecture.Editor
         {
             base.End();
 
-            EditorGUI.indentLevel = startIndentLevel;
+            EditorGUI.indentLevel = _startIndentLevel;
         }
         private int GetIndent(int depth)
         {
-            return startIndentLevel + (depth - startDepth);
+            return _startIndentLevel + (depth - _startDepth);
         }
         private bool IsCustom(SerializedProperty property)
         {

@@ -23,7 +23,9 @@ namespace ScriptableObjectArchitecture.Tests
 
             // Use the project's settings asset if there is one. If not, make a temporary one, so the test does not leave a new settings asset in the Assets root.
             if (AssetDatabase.FindAssets("t:SOArchitecture_Settings").Length == 0)
+            {
                 AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<SOArchitecture_Settings>(), TempFolder + "/Settings.asset");
+            }
 
             _settings = SOArchitecture_Settings.Instance;
             _oldDirectory = _settings.CodeGenerationTargetDirectory;
@@ -44,7 +46,10 @@ namespace ScriptableObjectArchitecture.Tests
             AssetDatabase.DeleteAsset(TempFolder);
             string fullPath = Path.Combine(Application.dataPath, TempFolderName);
             if (Directory.Exists(fullPath))
+            {
                 Directory.Delete(fullPath, true);
+            }
+
             File.Delete(fullPath + ".meta");
         }
 

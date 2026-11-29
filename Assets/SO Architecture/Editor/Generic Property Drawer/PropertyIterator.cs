@@ -9,39 +9,45 @@ namespace ScriptableObjectArchitecture.Editor
     {
         public PropertyIterator(SerializedProperty property)
         {
-            iterator = property.Copy();
-            endProperty = iterator.GetEndProperty();
+            _iterator = property.Copy();
+            _endProperty = _iterator.GetEndProperty();
 
-            if (iterator.propertyType == SerializedPropertyType.Generic)
-                iterator.NextVisible(true);
+            if (_iterator.propertyType == SerializedPropertyType.Generic)
+            {
+                _iterator.NextVisible(true);
+            }
         }
 
-        protected readonly SerializedProperty iterator;
-        protected readonly SerializedProperty endProperty;
+        protected readonly SerializedProperty _iterator;
+        protected readonly SerializedProperty _endProperty;
 
-        private bool consumeChildren;
-        private int parentDepth;
+        private bool _consumeChildren;
+        private int _parentDepth;
 
         public virtual bool Next()
         {
             bool nextVisible = false;
-            if(IsSingleLine(iterator))
+            if (IsSingleLine(_iterator))
             {
-                parentDepth = iterator.depth;
-                nextVisible = iterator.NextVisible(false);
+                _parentDepth = _iterator.depth;
+                nextVisible = _iterator.NextVisible(false);
             }
             else
             {
-                nextVisible = iterator.NextVisible(true);
+                nextVisible = _iterator.NextVisible(true);
             }
 
             if (!CanDraw())
-                return false;
-
-            if(nextVisible)
             {
-                if (iterator.propertyType == SerializedPropertyType.Generic)
-                    nextVisible = iterator.NextVisible(true);
+                return false;
+            }
+
+            if (nextVisible)
+            {
+                if (_iterator.propertyType == SerializedPropertyType.Generic)
+                {
+                    nextVisible = _iterator.NextVisible(true);
+                }
             }
 
             return nextVisible && CanDraw();
@@ -51,15 +57,15 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private void UpdateState(SerializedProperty property)
         {
-            if (IsSingleLine(iterator))
+            if (IsSingleLine(_iterator))
             {
-                parentDepth = iterator.depth;
-                consumeChildren = true;
+                _parentDepth = _iterator.depth;
+                _consumeChildren = true;
             }
         }
         private bool CanDraw()
         {
-            return !SerializedProperty.EqualContents(iterator, endProperty);
+            return !SerializedProperty.EqualContents(_iterator, _endProperty);
         }
         private bool IsSingleLine(SerializedProperty property)
         {
@@ -82,7 +88,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private bool NextVisible()
         {
-            return iterator.NextVisible(true);
+            return _iterator.NextVisible(true);
         }
     }
 }

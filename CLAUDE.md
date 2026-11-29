@@ -66,7 +66,7 @@ Runtime code must also compile for players, without `UNITY_EDITOR`. The Editor d
 ## Things that bite
 
 - Inspectors and drawers find fields by their private names through `SerializedObject` and reflection: `_value`, `_event`, `_response`, `_debugValue`, `_constantValue`, `_list`, and others. Renaming a serialized field breaks those lookups and the data in existing `.asset` files.
-- Unity fills serialized fields only when it loads an object. Anything made with `CreateInstance` or `AddComponent` keeps its field initializers. That is why the UnityEvent fields are created with `new TEvent()` / `new TResponse()` (the `new()` constraint). In tests, set private fields with `SerializedObject` plus `ApplyModifiedPropertiesWithoutUndo` (see `TestVariables.CreateInt`).
+- Unity fills serialized fields only when it loads an object. Anything made with `CreateInstance` or `AddComponent` keeps its field initializers. That is why the UnityEvent fields `_event` / `_response` are created with `= new()` in their declaration (the `new()` constraint on `TEvent` / `TResponse` allows this). In tests, set private fields with `SerializedObject` plus `ApplyModifiedPropertiesWithoutUndo` (see `TestVariables.CreateInt`).
 - Read-only blocks only game-code writes. `OnValidate` and the default-value reset still apply through the private `ApplyValue`.
 - The Test Framework re-runs `[SetUp]` after the domain reload in a `[UnityTest]` that enters Play mode. Play-mode tests keep their SetUp idempotent and store original state in `SessionState`.
 

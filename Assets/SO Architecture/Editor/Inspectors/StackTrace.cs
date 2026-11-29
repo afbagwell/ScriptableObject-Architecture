@@ -11,7 +11,9 @@ namespace ScriptableObjectArchitecture.Editor
         public StackTrace(IStackTraceObject target, bool startCollapsed = false)
         {
             if (target == null)
+            {
                 throw new System.NullReferenceException();
+            }
 
             _target = target;
 
@@ -21,7 +23,7 @@ namespace ScriptableObjectArchitecture.Editor
             OnRepaint = new UnityEvent();
         }
 
-        public float Height { get { return _height; } set { _height = value; } }
+        public float Height { get => _height; set => _height = value; }
         public UnityEvent OnRepaint { get; set; }
 
         private const float DEFAULT_HEIGHT = 400;
@@ -99,7 +101,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private void DrawSelectedContent()
         {
-            Rect cursorRect = new Rect(0, _splitHeight - (RESIZE_HEIGHT / 2), _stackTraceRect.width, RESIZE_HEIGHT);
+            var cursorRect = new Rect(0, _splitHeight - (RESIZE_HEIGHT / 2), _stackTraceRect.width, RESIZE_HEIGHT);
             Event currentEvent = Event.current;
 
             EditorGUIUtility.AddCursorRect(cursorRect, MouseCursor.ResizeVertical);
@@ -125,7 +127,7 @@ namespace ScriptableObjectArchitecture.Editor
 
             if (_selectedTrace != null)
             {
-                Rect scrollViewRect = new Rect()
+                var scrollViewRect = new Rect()
                 {
                     y = _contentRect.y,
                     height = _contentRect.height,
@@ -134,7 +136,7 @@ namespace ScriptableObjectArchitecture.Editor
 
                 Vector2 textSize = Styles.MessageStyle.CalcSize(new GUIContent(_selectedTrace));
 
-                Rect position = new Rect(Vector2.zero, textSize);
+                var position = new Rect(Vector2.zero, textSize);
 
                 _contentScrollPosition = GUI.BeginScrollView(scrollViewRect, _contentScrollPosition, position);
 
@@ -145,13 +147,13 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private void DrawList()
         {
-            Rect scrollViewRect = new Rect()
+            var scrollViewRect = new Rect()
             {
                 y = _listRect.y,
                 height = _listRect.height,
                 width = _listRect.width,
             };
-            Rect position = new Rect()
+            var position = new Rect()
             {
                 height = _target.StackTraces.Count * LINE_HEIGHT,
                 width = scrollViewRect.width - 20,
@@ -164,7 +166,7 @@ namespace ScriptableObjectArchitecture.Editor
                 StackTraceEntry currentTrace = _target.StackTraces[i];
                 string currentText = GetFirstLine(currentTrace);
 
-                Rect elementRect = new Rect()
+                var elementRect = new Rect()
                 {
                     width = _listRect.width,
                     height = LINE_HEIGHT,
@@ -191,7 +193,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private void DrawStackTraceHeader()
         {
-            Rect rect = new Rect()
+            var rect = new Rect()
             {
                 width = _stackTraceRect.width,
                 height = HEADER_HEIGHT,

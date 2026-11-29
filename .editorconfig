@@ -1,6 +1,158 @@
+# Code style based on Unity's e-book "Use a C# style guide for clean and scalable game code" (Unity 6 edition, 2025),
+# which extends Microsoft's Framework Design Guidelines.
+# Project choices that differ from the e-book:
+#   - Private and protected fields use _camelCase, not m_camelCase. Renaming serialized fields breaks existing .asset data.
+#   - Constants use PascalCase without the k_ prefix.
+#   - The private modifier is written explicitly (Microsoft guideline), not omitted.
+#   - No max_line_length: lines are not wrapped to a fixed width.
+#   - Target-typed new() when the type is already written on the left (Microsoft rule, not in the e-book).
+# Rules that .editorconfig cannot express are in .claude/skills/unity-csharp-style/SKILL.md.
+
+root = true
+
 [*.cs]
+
+# Whitespace and encoding
 indent_style = space
 indent_size = 4
 end_of_line = lf
+charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = false
+
+# Braces: Allman style, and always use braces
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_prefer_braces = true:warning
+
+# Indentation: indent case labels and their contents
+csharp_indent_switch_labels = true
+csharp_indent_case_contents = true
+csharp_indent_case_contents_when_block = true
+csharp_indent_block_contents = true
+csharp_indent_braces = false
+
+# Horizontal spacing
+csharp_space_after_comma = true
+csharp_space_before_comma = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_declaration_name_and_open_parenthesis = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_between_square_brackets = false
+csharp_space_before_open_square_brackets = false
+# No column alignment of declarations
+csharp_space_around_declaration_statements = false
+
+# Statements and declarations on their own lines
+csharp_preserve_single_line_statements = false
+csharp_preserve_single_line_blocks = true
+
+# Access modifiers: always written, in the default order
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+csharp_preferred_modifier_order = public,private,protected,internal,file,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,required,volatile,async:suggestion
+
+# var: use it when the type is clear from the right-hand side
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+csharp_style_var_for_built_in_types = true:silent
+
+# new(): leave out the type after new when it is already written on the left
+csharp_style_implicit_object_creation_when_type_is_apparent = true:suggestion
+
+# Expression bodies: single-line read-only properties and accessors use =>
+csharp_style_expression_bodied_properties = when_on_single_line:suggestion
+csharp_style_expression_bodied_accessors = when_on_single_line:suggestion
+csharp_style_expression_bodied_indexers = when_on_single_line:suggestion
+
+# The underscore prefix marks members, so this. is not needed
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_qualification_for_method = false:suggestion
+dotnet_style_qualification_for_event = false:suggestion
+
+# using directives go at the top of the file, outside the namespace
+csharp_using_directive_placement = outside_namespace:suggestion
+
+# Do not initialize fields to their default value (Rider / ReSharper)
+resharper_redundant_default_member_initializer_highlighting = suggestion
+
+# ---------------------------------------------------------------------------
+# Naming. Rules are listed from most to least specific.
+# ---------------------------------------------------------------------------
+
+# Interfaces: IPascalCase
+dotnet_naming_rule.interfaces_rule.symbols = interface_symbols
+dotnet_naming_rule.interfaces_rule.style = i_prefix_pascal_style
+dotnet_naming_rule.interfaces_rule.severity = warning
+
+# Type parameters: TPascalCase
+dotnet_naming_rule.type_parameters_rule.symbols = type_parameter_symbols
+dotnet_naming_rule.type_parameters_rule.style = t_prefix_pascal_style
+dotnet_naming_rule.type_parameters_rule.severity = warning
+
+# Constants: PascalCase
+dotnet_naming_rule.constants_rule.symbols = constant_symbols
+dotnet_naming_rule.constants_rule.style = pascal_style
+dotnet_naming_rule.constants_rule.severity = warning
+
+# Private and protected fields (static or not): _camelCase
+dotnet_naming_rule.private_fields_rule.symbols = private_field_symbols
+dotnet_naming_rule.private_fields_rule.style = underscore_camel_style
+dotnet_naming_rule.private_fields_rule.severity = warning
+
+# Public and internal fields: PascalCase
+dotnet_naming_rule.public_fields_rule.symbols = public_field_symbols
+dotnet_naming_rule.public_fields_rule.style = pascal_style
+dotnet_naming_rule.public_fields_rule.severity = warning
+
+# Parameters and locals: camelCase
+dotnet_naming_rule.parameters_rule.symbols = parameter_and_local_symbols
+dotnet_naming_rule.parameters_rule.style = camel_style
+dotnet_naming_rule.parameters_rule.severity = warning
+
+# Namespaces, types, methods, local functions, properties, events: PascalCase
+# Enum members are constants, so the constants rule covers them.
+dotnet_naming_rule.pascal_members_rule.symbols = pascal_symbols
+dotnet_naming_rule.pascal_members_rule.style = pascal_style
+dotnet_naming_rule.pascal_members_rule.severity = warning
+
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_symbols.interface_symbols.applicable_accessibilities = *
+
+dotnet_naming_symbols.type_parameter_symbols.applicable_kinds = type_parameter
+
+dotnet_naming_symbols.constant_symbols.applicable_kinds = field
+dotnet_naming_symbols.constant_symbols.applicable_accessibilities = *
+dotnet_naming_symbols.constant_symbols.required_modifiers = const
+
+dotnet_naming_symbols.private_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.private_field_symbols.applicable_accessibilities = private, protected, private_protected
+
+dotnet_naming_symbols.public_field_symbols.applicable_kinds = field
+dotnet_naming_symbols.public_field_symbols.applicable_accessibilities = public, internal, protected_internal
+
+dotnet_naming_symbols.parameter_and_local_symbols.applicable_kinds = parameter, local
+
+dotnet_naming_symbols.pascal_symbols.applicable_kinds = namespace, class, struct, enum, delegate, method, local_function, property, event
+dotnet_naming_symbols.pascal_symbols.applicable_accessibilities = *
+
+dotnet_naming_style.pascal_style.capitalization = pascal_case
+
+dotnet_naming_style.camel_style.capitalization = camel_case
+
+dotnet_naming_style.underscore_camel_style.capitalization = camel_case
+dotnet_naming_style.underscore_camel_style.required_prefix = _
+
+dotnet_naming_style.i_prefix_pascal_style.capitalization = pascal_case
+dotnet_naming_style.i_prefix_pascal_style.required_prefix = I
+
+dotnet_naming_style.t_prefix_pascal_style.capitalization = pascal_case
+dotnet_naming_style.t_prefix_pascal_style.required_prefix = T

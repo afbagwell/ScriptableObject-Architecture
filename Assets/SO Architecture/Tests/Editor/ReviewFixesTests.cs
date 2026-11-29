@@ -26,7 +26,7 @@ namespace ScriptableObjectArchitecture.Tests
         [Test]
         public void Raise_ListenerRemovesTwoOthers_DoesNotThrowAndActionsStillRun()
         {
-            var evt = ScriptableObject.CreateInstance<GameEvent>();
+            GameEvent evt = ScriptableObject.CreateInstance<GameEvent>();
             var a = new Listener();
             var b = new Listener();
             var c = new Listener();
@@ -54,7 +54,7 @@ namespace ScriptableObjectArchitecture.Tests
         [Test]
         public void TypedRaise_ListenerRemovesTwoOthers_DoesNotThrowAndActionsStillRun()
         {
-            var evt = ScriptableObject.CreateInstance<IntGameEvent>();
+            IntGameEvent evt = ScriptableObject.CreateInstance<IntGameEvent>();
             var a = new TypedListener();
             var b = new TypedListener();
             var c = new TypedListener();
@@ -81,7 +81,7 @@ namespace ScriptableObjectArchitecture.Tests
         [Test]
         public void TypedRemoveAll_RemovesTypedAndUntypedListeners()
         {
-            var evt = ScriptableObject.CreateInstance<IntGameEvent>();
+            IntGameEvent evt = ScriptableObject.CreateInstance<IntGameEvent>();
             var typed = new TypedListener();
             var untyped = new Listener();
             int typedActionCalls = 0;
@@ -142,7 +142,7 @@ namespace ScriptableObjectArchitecture.Tests
                 new EditorBuildSettingsScene(DisabledScenePath, false),
                 new EditorBuildSettingsScene(EnabledScenePath, true),
             };
-            var variable = ScriptableObject.CreateInstance<SceneVariable>();
+            SceneVariable variable = ScriptableObject.CreateInstance<SceneVariable>();
             try
             {
                 var so = new SerializedObject(variable);
@@ -180,8 +180,15 @@ namespace ScriptableObjectArchitecture.Tests
         [TearDown]
         public void TearDown()
         {
-            if (_hadPref) EditorPrefs.SetBool(DebugPref, _oldPref);
-            else EditorPrefs.DeleteKey(DebugPref);
+            if (_hadPref)
+            {
+                EditorPrefs.SetBool(DebugPref, _oldPref);
+            }
+            else
+            {
+                EditorPrefs.DeleteKey(DebugPref);
+            }
+
             SetCachedDebug(null);
         }
 
@@ -196,18 +203,23 @@ namespace ScriptableObjectArchitecture.Tests
         {
             FieldInfo cache = typeof(SOArchitecturePreferences)
                 .GetField("_isDebugEnabled", BindingFlags.NonPublic | BindingFlags.Static);
-            if (cache != null) cache.SetValue(null, value);
+            if (cache != null)
+            {
+                cache.SetValue(null, value);
+            }
         }
 
         [Test]
         public void EventStackTraces_AreCapped_WhenDebugEnabled()
         {
             SetDebug(true);
-            var evt = ScriptableObject.CreateInstance<GameEvent>();
+            GameEvent evt = ScriptableObject.CreateInstance<GameEvent>();
             try
             {
                 for (int i = 0; i < 250; i++)
+                {
                     evt.Raise();
+                }
 
                 Assert.LessOrEqual(evt.StackTraces.Count, ExpectedMax);
                 Assert.Greater(evt.StackTraces.Count, 0, "Debug is on, so traces should still be recorded");
@@ -225,7 +237,7 @@ namespace ScriptableObjectArchitecture.Tests
             var go = new GameObject("SOA test listener");
             try
             {
-                var listener = go.AddComponent<GameEventListener>();
+                GameEventListener listener = go.AddComponent<GameEventListener>();
                 var so = new SerializedObject(listener);
                 so.FindProperty("_showDebugFields").boolValue = true;
                 so.ApplyModifiedPropertiesWithoutUndo();
@@ -264,9 +276,11 @@ namespace ScriptableObjectArchitecture.Tests
             }
 
             if (!AssetDatabase.IsValidFolder(Folder))
+            {
                 AssetDatabase.CreateFolder("Assets", "SOA_PlayModeRestoreTestTemp");
+            }
 
-            var variable = AssetDatabase.LoadAssetAtPath<IntVariable>(VariablePath);
+            IntVariable variable = AssetDatabase.LoadAssetAtPath<IntVariable>(VariablePath);
             if (variable == null)
             {
                 variable = ScriptableObject.CreateInstance<IntVariable>();
@@ -276,7 +290,7 @@ namespace ScriptableObjectArchitecture.Tests
                 AssetDatabase.CreateAsset(variable, VariablePath);
             }
 
-            var collection = AssetDatabase.LoadAssetAtPath<IntCollection>(CollectionPath);
+            IntCollection collection = AssetDatabase.LoadAssetAtPath<IntCollection>(CollectionPath);
             if (collection == null)
             {
                 collection = ScriptableObject.CreateInstance<IntCollection>();
@@ -326,8 +340,8 @@ namespace ScriptableObjectArchitecture.Tests
 
             yield return new EnterPlayMode();
 
-            var variable = AssetDatabase.LoadAssetAtPath<IntVariable>(VariablePath);
-            var collection = AssetDatabase.LoadAssetAtPath<IntCollection>(CollectionPath);
+            IntVariable variable = AssetDatabase.LoadAssetAtPath<IntVariable>(VariablePath);
+            IntCollection collection = AssetDatabase.LoadAssetAtPath<IntCollection>(CollectionPath);
             Assert.AreEqual(100, variable.Value, "Play should start from the edit-mode value");
             variable.Value = 0;
             collection.Add(3);

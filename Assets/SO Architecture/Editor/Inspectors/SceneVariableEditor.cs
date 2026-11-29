@@ -23,7 +23,7 @@ namespace ScriptableObjectArchitecture.Editor
         protected override void DrawValue()
         {
             var sceneVariable = (SceneVariable)target;
-            var sceneInfoProperty = serializedObject.FindProperty(SCENE_INFO_PROPERTY);
+            SerializedProperty sceneInfoProperty = serializedObject.FindProperty(SCENE_INFO_PROPERTY);
             if (sceneVariable.Value.Scene == null)
             {
                 EditorGUILayout.HelpBox(SCENE_NOT_ASSIGNED_WARNING, MessageType.Warning);
@@ -32,7 +32,7 @@ namespace ScriptableObjectArchitecture.Editor
             {
                 EditorGUILayout.HelpBox(SCENE_NOT_IN_BUILD_SETTINGS_WARNING, MessageType.Warning);
             }
-            else if(!sceneVariable.Value.IsSceneEnabled)
+            else if (!sceneVariable.Value.IsSceneEnabled)
             {
                 EditorGUILayout.HelpBox(SCENE_NOT_ENABLED_IN_BUILD_SETTINGS_WARNING, MessageType.Warning);
             }

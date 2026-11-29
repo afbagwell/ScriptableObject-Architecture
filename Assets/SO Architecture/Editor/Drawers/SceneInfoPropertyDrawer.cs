@@ -14,9 +14,9 @@ namespace ScriptableObjectArchitecture.Editor
 
         public override void OnGUI(Rect propertyRect, SerializedProperty property, GUIContent label)
         {
-            var sceneNameProperty = property.FindPropertyRelative(SCENE_NAME_PROPERTY);
-            var sceneIndexProperty = property.FindPropertyRelative(SCENE_INDEX_PROPERTY);
-            var enabledProperty = property.FindPropertyRelative(SCENE_ENABLED_PROPERTY);
+            SerializedProperty sceneNameProperty = property.FindPropertyRelative(SCENE_NAME_PROPERTY);
+            SerializedProperty sceneIndexProperty = property.FindPropertyRelative(SCENE_INDEX_PROPERTY);
+            SerializedProperty enabledProperty = property.FindPropertyRelative(SCENE_ENABLED_PROPERTY);
 
             EditorGUI.BeginProperty(propertyRect, new GUIContent(property.displayName), property);
             EditorGUI.BeginChangeCheck();
@@ -28,8 +28,8 @@ namespace ScriptableObjectArchitecture.Editor
                 size = new Vector2(propertyRect.width, EditorGUIUtility.singleLineHeight)
             };
 
-            var oldSceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(sceneNameProperty.stringValue);
-            var sceneAsset = EditorGUI.ObjectField(sceneAssetRect, oldSceneAsset, typeof(SceneAsset), false);
+            SceneAsset oldSceneAsset = AssetDatabase.LoadAssetAtPath<SceneAsset>(sceneNameProperty.stringValue);
+            Object sceneAsset = EditorGUI.ObjectField(sceneAssetRect, oldSceneAsset, typeof(SceneAsset), false);
             var sceneAssetPath = AssetDatabase.GetAssetPath(sceneAsset);
             if (sceneNameProperty.stringValue != sceneAssetPath)
             {
@@ -43,18 +43,18 @@ namespace ScriptableObjectArchitecture.Editor
             }
 
             // Draw preview fields for scene information.
-            var titleLabelRect = sceneAssetRect;
+            Rect titleLabelRect = sceneAssetRect;
             titleLabelRect.y += EditorGUIUtility.singleLineHeight;
 
             EditorGUI.LabelField(titleLabelRect, SCENE_PREVIEW_TITLE);
             EditorGUI.BeginDisabledGroup(true);
-            var nameRect = titleLabelRect;
+            Rect nameRect = titleLabelRect;
             nameRect.y += EditorGUIUtility.singleLineHeight;
 
-            var indexRect = nameRect;
+            Rect indexRect = nameRect;
             indexRect.y += EditorGUIUtility.singleLineHeight;
 
-            var enabledRect = indexRect;
+            Rect enabledRect = indexRect;
             enabledRect.y += EditorGUIUtility.singleLineHeight;
 
             EditorGUI.PropertyField(nameRect, sceneNameProperty);

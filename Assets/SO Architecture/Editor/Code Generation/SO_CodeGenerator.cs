@@ -50,7 +50,7 @@ namespace ScriptableObjectArchitecture.Editor
 
         private static string[,] _replacementStrings = null;
 
-        private static string TypeName { get { return _replacementStrings[1, 1]; } }
+        private static string TypeName => _replacementStrings[1, 1];
 
         public static void Generate(Data data)
         {
@@ -101,7 +101,9 @@ namespace ScriptableObjectArchitecture.Editor
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 if (Path.GetFileName(path) == templateName)
+                {
                     return path;
+                }
             }
 
             return null;

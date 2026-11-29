@@ -15,14 +15,16 @@ namespace ScriptableObjectArchitecture
         // Subclasses that hold runtime state call StartPlayModeRestore() from OnEnable and StopPlayModeRestore() from OnDisable. The serialized state is saved when Play starts and restored when Play stops.
         // The snapshot is in SessionState, not in a field, because the script reload on entering Play mode clears non-serialized fields.
 
-        private string PlayModeSnapshotKey { get { return "SOArchitecture.PlayModeSnapshot." + GetInstanceID(); } }
+        private string PlayModeSnapshotKey => "SOArchitecture.PlayModeSnapshot." + GetInstanceID();
 
         protected void StartPlayModeRestore()
         {
             // Loaded during play (no game code has changed it yet): this is the edit-mode state.
             // Always overwrite, so a snapshot left over from an earlier session is never used.
             if (Application.isPlaying)
+            {
                 SavePlayModeSnapshot();
+            }
 
             // Subscribe even if this is not an asset yet: the Create menu calls CreateInstance (which runs OnEnable) before it saves the asset. Persistence is checked when Play starts.
             EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
@@ -67,7 +69,9 @@ namespace ScriptableObjectArchitecture
         {
             // Only assets saved on disk outlive play mode; objects made at runtime are left alone.
             if (EditorUtility.IsPersistent(this))
+            {
                 SessionState.SetString(PlayModeSnapshotKey, EditorJsonUtility.ToJson(this));
+            }
         }
 #endif
     }

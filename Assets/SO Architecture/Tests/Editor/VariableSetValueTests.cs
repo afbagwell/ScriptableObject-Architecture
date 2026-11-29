@@ -14,7 +14,9 @@ namespace ScriptableObjectArchitecture.Tests
         public void TearDown()
         {
             if (_variable != null)
+            {
                 Object.DestroyImmediate(_variable);
+            }
         }
 
         [Test]

@@ -17,14 +17,8 @@ namespace ScriptableObjectArchitecture
     {
         public virtual T Value
         {
-            get
-            {
-                return _value;
-            }
-            set
-            {
-                _value = SetValue(value);
-            }
+            get => _value;
+            set => _value = SetValue(value);
         }
 
         public T DefaultValue
@@ -37,7 +31,7 @@ namespace ScriptableObjectArchitecture
         {
             get
             {
-                if(Clampable)
+                if (Clampable)
                 {
                     return _minClampedValue;
                 }
@@ -52,7 +46,7 @@ namespace ScriptableObjectArchitecture
         {
             get
             {
-                if(Clampable)
+                if (Clampable)
                 {
                     return _maxClampedValue;
                 }
@@ -63,23 +57,17 @@ namespace ScriptableObjectArchitecture
             }
         }
 
-        public override bool Clampable { get { return false; } }
-        public override bool ReadOnly { get { return _readOnly; } }
-        public override bool IsClamped { get { return _isClamped; } }
-        public override System.Type Type { get { return typeof(T); } }
+        public override bool Clampable => false;
+        public override bool ReadOnly => _readOnly;
+        public override bool IsClamped => _isClamped;
+        public override System.Type Type => typeof(T);
         public override System.Type ReferenceType => typeof(BaseReference<T, BaseVariable<T>>);
         public override bool UseDefaultValue => _useDefaultValue;
 
         public override object BaseValue
         {
-            get
-            {
-                return _value;
-            }
-            set
-            {
-                SetValue((T)value);
-            }
+            get => _value;
+            set => SetValue((T)value);
         }
 
         [SerializeField]
@@ -118,7 +106,7 @@ namespace ScriptableObjectArchitecture
         // Read-only stops writes from game code, not the variable's own upkeep (inspector validation, reset to the default value).
         private T ApplyValue(T newValue)
         {
-            if(Clampable && IsClamped)
+            if (Clampable && IsClamped)
             {
                 newValue = ClampValue(newValue);
             }
@@ -126,7 +114,9 @@ namespace ScriptableObjectArchitecture
             _value = newValue;
 
             if (!AreValuesEqual(newValue, _oldValue))
+            {
                 Raise();
+            }
 
             _oldValue = _value;
 
@@ -134,7 +124,10 @@ namespace ScriptableObjectArchitecture
         }
         protected virtual bool AreValuesEqual(T a, T b)
         {
-            if (a != null) return a.Equals(b);
+            if (a != null)
+            {
+                return a.Equals(b);
+            }
 
             return b == null;
         }
@@ -145,7 +138,9 @@ namespace ScriptableObjectArchitecture
         private void RaiseReadonlyWarning()
         {
             if (!ReadOnly || !_raiseWarning)
+            {
                 return;
+            }
 
             Debug.LogWarning("Tried to set value on " + name + ", but value is readonly!", this);
         }
@@ -166,8 +161,10 @@ namespace ScriptableObjectArchitecture
         {
             _oldValue = _value;
 
-            if(UseDefaultValue)
+            if (UseDefaultValue)
+            {
                 ResetToDefaultValue();
+            }
 
 #if UNITY_EDITOR
             StartPlayModeRestore();
@@ -196,7 +193,7 @@ namespace ScriptableObjectArchitecture
     {
         // Unity fills serialized fields only when it loads an object. Create it here so CreateInstance does not leave a null event.
         [SerializeField]
-        private TEvent _event = new TEvent();
+        private TEvent _event = new();
 
         public override void Raise()
         {

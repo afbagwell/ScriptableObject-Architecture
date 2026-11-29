@@ -34,7 +34,7 @@ namespace ScriptableObjectArchitecture.Editor
                 }
                 else
                 {
-                    PropertyDrawIterator iter = new PropertyDrawIterator(rect, property.Copy(), drawLabel);
+                    var iter = new PropertyDrawIterator(rect, property.Copy(), drawLabel);
 
                     DrawPropertyDrawerInternal(iter);
                 }
@@ -47,7 +47,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
         public static void DrawPropertyDrawerLayout(SerializedProperty property, Type type, bool drawLabel = true)
         {
-            if(property == null)
+            if (property == null)
             {
                 Debug.LogError(NullPropertyText);
                 return;
@@ -68,7 +68,7 @@ namespace ScriptableObjectArchitecture.Editor
                 }
                 else
                 {
-                    PropertyDrawIteratorLayout iter = new PropertyDrawIteratorLayout(property.Copy(), drawLabel);
+                    var iter = new PropertyDrawIteratorLayout(property.Copy(), drawLabel);
 
                     DrawPropertyDrawerInternal(iter);
                 }
@@ -102,7 +102,7 @@ namespace ScriptableObjectArchitecture.Editor
 
                 int elements = 0;
 
-                PropertyIterator iter = new PropertyIterator(property);
+                var iter = new PropertyIterator(property);
                 do
                 {
                     ++elements;

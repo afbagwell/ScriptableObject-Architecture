@@ -7,9 +7,9 @@ namespace ScriptableObjectArchitecture.Editor
     [CustomEditor(typeof(BaseVariable<>), true)]
     public class BaseVariableEditor : UnityEditor.Editor
     {
-        private BaseVariable Target { get { return (BaseVariable)target; } }
-        protected bool IsClampable { get { return Target.Clampable; } }
-        protected bool IsClamped { get { return Target.IsClamped; } }
+        private BaseVariable Target => (BaseVariable)target;
+        protected bool IsClampable => Target.Clampable;
+        protected bool IsClamped => Target.IsClamped;
 
         private SerializedProperty _valueProperty;
         private SerializedProperty _readOnly;
@@ -79,14 +79,16 @@ namespace ScriptableObjectArchitecture.Editor
         protected void DrawClampedFields()
         {
             if (!IsClampable)
+            {
                 return;
+            }
 
             EditorGUILayout.PropertyField(_isClamped);
             _isClampedVariableAnimation.target = _isClamped.boolValue;
 
             using (var anim = new EditorGUILayout.FadeGroupScope(_isClampedVariableAnimation.faded))
             {
-                if(anim.visible)
+                if (anim.visible)
                 {
                     using (new EditorGUI.IndentLevelScope())
                     {

@@ -5,8 +5,8 @@ namespace ScriptableObjectArchitecture
 {
     public abstract class GameEventBase<T> : GameEventBase, IGameEvent<T>, IStackTraceObject
     {
-        private readonly List<IGameEventListener<T>> _typedListeners = new List<IGameEventListener<T>>();
-        private readonly List<System.Action<T>> _typedActions = new List<System.Action<T>>();
+        private readonly List<IGameEventListener<T>> _typedListeners = new();
+        private readonly List<System.Action<T>> _typedActions = new();
 
         [SerializeField]
         protected T _debugValue = default(T);
@@ -23,7 +23,9 @@ namespace ScriptableObjectArchitecture
         public void AddListener(IGameEventListener<T> listener)
         {
             if (!_typedListeners.Contains(listener))
+            {
                 _typedListeners.Add(listener);
+            }
         }
         public void RemoveListener(IGameEventListener<T> listener)
         {
@@ -32,7 +34,9 @@ namespace ScriptableObjectArchitecture
         public void AddListener(System.Action<T> action)
         {
             if (!_typedActions.Contains(action))
+            {
                 _typedActions.Add(action);
+            }
         }
         public void RemoveListener(System.Action<T> action)
         {
@@ -51,24 +55,28 @@ namespace ScriptableObjectArchitecture
     }
     public abstract class GameEventBase : SOArchitectureBaseObject, IGameEvent, IStackTraceObject
     {
-        protected readonly List<IGameEventListener> _listeners = new List<IGameEventListener>();
-        protected readonly List<System.Action> _actions = new List<System.Action>();
+        protected readonly List<IGameEventListener> _listeners = new();
+        protected readonly List<System.Action> _actions = new();
 
-        public List<StackTraceEntry> StackTraces { get { return _stackTraces; } }
-        private List<StackTraceEntry> _stackTraces = new List<StackTraceEntry>();
+        public List<StackTraceEntry> StackTraces => _stackTraces;
+        private List<StackTraceEntry> _stackTraces = new();
 
         public void AddStackTrace()
         {
 #if UNITY_EDITOR
             if (SOArchitecturePreferences.IsDebugEnabled)
+            {
                 StackTraceEntry.AddTo(_stackTraces, StackTraceEntry.Create());
+            }
 #endif
         }
         public void AddStackTrace(object value)
         {
 #if UNITY_EDITOR
-            if(SOArchitecturePreferences.IsDebugEnabled)
+            if (SOArchitecturePreferences.IsDebugEnabled)
+            {
                 StackTraceEntry.AddTo(_stackTraces, StackTraceEntry.Create(value));
+            }
 #endif
         }
 
@@ -88,7 +96,9 @@ namespace ScriptableObjectArchitecture
         protected static void InvokeAll<TItem, TArg>(List<TItem> list, TArg arg, System.Action<TItem, TArg> invoke)
         {
             if (list.Count == 0)
+            {
                 return;
+            }
 
             List<TItem> snapshot = UnityEngine.Pool.ListPool<TItem>.Get();
             try
@@ -98,7 +108,9 @@ namespace ScriptableObjectArchitecture
                 for (int i = snapshot.Count - 1; i >= 0; i--)
                 {
                     if (list.Contains(snapshot[i]))
+                    {
                         invoke(snapshot[i], arg);
+                    }
                 }
             }
             finally
@@ -113,7 +125,9 @@ namespace ScriptableObjectArchitecture
         public void AddListener(IGameEventListener listener)
         {
             if (!_listeners.Contains(listener))
+            {
                 _listeners.Add(listener);
+            }
         }
         public void RemoveListener(IGameEventListener listener)
         {
@@ -122,7 +136,9 @@ namespace ScriptableObjectArchitecture
         public void AddListener(System.Action action)
         {
             if (!_actions.Contains(action))
+            {
                 _actions.Add(action);
+            }
         }
         public void RemoveListener(System.Action action)
         {

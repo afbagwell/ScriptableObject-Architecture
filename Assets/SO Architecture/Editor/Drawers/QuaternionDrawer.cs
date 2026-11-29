@@ -12,7 +12,7 @@ namespace ScriptableObjectArchitecture.Editor
 
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
-            Vector4 vector = property.quaternionValue.ToVector4();
+            var vector = property.quaternionValue.ToVector4();
 
             vector = EditorGUI.Vector4Field(position, label, vector);
 

@@ -13,11 +13,11 @@ namespace ScriptableObjectArchitecture.Editor
 
         protected override void DrawPropertyWithLabel()
         {
-            EditorGUILayout.PropertyField(iterator);
+            EditorGUILayout.PropertyField(_iterator);
         }
         protected override void DrawProperty()
         {
-            EditorGUILayout.PropertyField(iterator, GUIContent.none);
+            EditorGUILayout.PropertyField(_iterator, GUIContent.none);
         }
     }
 }

@@ -1,0 +1,55 @@
+{
+  "skill_name": "unity-csharp-style",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a HealthTracker component to the SO Architecture examples. It should listen to a FloatGameEvent for damage amounts, start at a max health that designers set in the Inspector, let other scripts read the current health but not set it, and tell other scripts when health reaches zero. Put it in Assets/SO Architecture/Examples/Scripts/HealthTracker.cs.",
+      "expected_output": "A single MonoBehaviour file that follows the project style: _camelCase serialized private fields with Tooltip/Range, a read-only property, a verb-phrase C# event raised from an On... method, member order fields > properties > events > Unity messages > public > private, braces everywhere, no default-value initializers.",
+      "files": [],
+      "expectations": [
+        "Inspector data uses [SerializeField] private fields named _camelCase; there are no public fields",
+        "The max health field has a [Tooltip] attribute",
+        "The max health field limits its value with [Range(...)] or [Min(...)]",
+        "Current health is a read-only property (get-only or expression-bodied) with no public setter",
+        "The zero-health notification is a C# event (System.Action) named with a past-tense verb phrase such as Died or HealthDepleted",
+        "Members are ordered: fields, properties, events, Unity messages, public methods, private methods",
+        "Every if/else/for body uses braces",
+        "No field is initialized to its default value (= 0, = 0f, = null, = false)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "can you review Assets/SO Architecture/Editor/Drawers/BaseReferenceDrawer.cs against our C# style guide and tell me what needs fixing? don't edit the file, just give me a list",
+      "expected_output": "A list of style findings with line numbers and fixes, covering member order, field naming, UPPER_CASE constants, magic strings that duplicate constants, the Styles class without an access modifier, and the fieldrect parameter, while warning that the serialized property name strings must not change.",
+      "files": [],
+      "expectations": [
+        "Reports that the private fields (popupOptions, property, useConstant, constantValue, variable) lack the _ prefix",
+        "Reports that UPPER_CASE constants should be PascalCase",
+        "Reports that properties (lines 31-32) come before fields (lines 34-37), against the fields-first member order",
+        "Reports that public GetPropertyHeight sits after the private methods",
+        "Reports that OnGUI repeats the literal strings \"_useConstant\" / \"_constantValue\" / \"_variable\" instead of using the existing constants",
+        "Warns that the string values \"_variable\", \"_constantValue\" and \"_useConstant\" must not change because they name serialized fields",
+        "Reports that the nested Styles class has no access modifier",
+        "Reports the all-lowercase parameter name fieldrect",
+        "Every finding gives a line number"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Clean up Assets/SO Architecture/SOArchitecturePreferences.cs so it follows our code style. Behaviour must stay exactly the same.",
+      "expected_output": "The cleaned-up file: fields before properties, PascalCase constants, _camelCase static readonly fields, braces on every if, while keeping the EditorPrefs key strings, the _isDebugEnabled field name that tests read by reflection, and all public members unchanged.",
+      "files": [],
+      "expectations": [
+        "The EditorPrefs key strings \"SOArchitecture.DrawEventGizmoos\" (typo kept) and \"SOArchitecture.EnableDebug\" are unchanged",
+        "The settings paths \"Preferences/SOArchitecture\" and \"Project/SOArchitecture\" are unchanged",
+        "The field _isDebugEnabled keeps its exact name (tests read it by reflection)",
+        "Public members IsDebugEnabled and AreGizmosEnabled keep their names and bool type",
+        "Fields are declared before properties",
+        "All constants use PascalCase (no UPPER_CASE const names remain)",
+        "The static readonly fields MAX_WIDTH and KEYWORDS are renamed to _camelCase",
+        "Every if statement body uses braces",
+        "The file stays wrapped in #if UNITY_EDITOR and keeps both [SettingsProvider] methods"
+      ]
+    }
+  ]
+}

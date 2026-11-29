@@ -13,7 +13,9 @@ namespace ScriptableObjectArchitecture
             get
             {
                 if (_instance == null)
+                {
                     _instance = GetInstance();
+                }
 
                 return _instance;
             }
@@ -26,7 +28,9 @@ namespace ScriptableObjectArchitecture
             SOArchitecture_Settings instance = FindInstanceInProject();
 
             if (instance == null)
+            {
                 return CreateInstance();
+            }
 
             return instance;
 #else
@@ -38,13 +42,15 @@ namespace ScriptableObjectArchitecture
 #if UNITY_EDITOR
             string[] settingsGUIDs = AssetDatabase.FindAssets(AssetDatabaseSearchString);
 
-            if(settingsGUIDs.Length == 0)
+            if (settingsGUIDs.Length == 0)
+            {
                 return null;
+            }
 
             string settingsPath = AssetDatabase.GUIDToAssetPath(settingsGUIDs[0]);
 
             // If there is more than one, use the first. Returning null would make the caller create a new asset over the settings at the default path.
-            if(settingsGUIDs.Length > 1)
+            if (settingsGUIDs.Length > 1)
             {
                 Debug.LogWarning("Found more than one instance of SOArchitecture_Settings, you've probably created several SOA settings objects." +
                     $"\nUsing {settingsPath}. To find all instances, type {AssetDatabaseSearchString} into the project view search bar");
@@ -76,24 +82,24 @@ namespace ScriptableObjectArchitecture
         private const string AssetDatabaseSearchString = "t:SOArchitecture_Settings";
         private const string DefaultNewSettingsLocation = "Assets\\";
         private const string DefaultNewSettingsName = "SOArchitecture_Settings.asset";
-#endregion
+        #endregion
 
         public string CodeGenerationTargetDirectory
         {
-            get { return _codeGenerationTargetDirectory; }
-            set { _codeGenerationTargetDirectory = value; }
+            get => _codeGenerationTargetDirectory;
+            set => _codeGenerationTargetDirectory = value;
         }
 
         public bool CodeGenerationAllowOverwrite
         {
-            get { return _codeGenerationAllowOverwrite; }
-            set { _codeGenerationAllowOverwrite = value; }
+            get => _codeGenerationAllowOverwrite;
+            set => _codeGenerationAllowOverwrite = value;
         }
 
         public int DefaultCreateAssetMenuOrder
         {
-            get { return _defualtCreateAssetMenuOrder; }
-            set { _defualtCreateAssetMenuOrder = value; }
+            get => _defualtCreateAssetMenuOrder;
+            set => _defualtCreateAssetMenuOrder = value;
         }
 
         [SerializeField]

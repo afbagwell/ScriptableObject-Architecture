@@ -9,7 +9,7 @@ namespace ScriptableObjectArchitecture.Tests
         [Test]
         public void VariableFromCreateInstance_RaisesItsEvent()
         {
-            var variable = ScriptableObject.CreateInstance<IntVariable>();
+            IntVariable variable = ScriptableObject.CreateInstance<IntVariable>();
             try
             {
                 int received = 0;

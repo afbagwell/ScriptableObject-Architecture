@@ -80,11 +80,13 @@ namespace ScriptableObjectArchitecture.Editor
             DataFields();
 
             if (string.IsNullOrEmpty(_typeName) || string.IsNullOrEmpty(_namespace))
+            {
                 GUI.enabled = false;
+            }
 
             if (GUILayout.Button("Generate"))
             {
-                SO_CodeGenerator.Data data = new SO_CodeGenerator.Data()
+                var data = new SO_CodeGenerator.Data()
                 {
                     Types = _states,
                     TypeName = _typeName,
@@ -124,18 +126,24 @@ namespace ScriptableObjectArchitecture.Editor
             _typeName = EditorGUILayout.TextField(new GUIContent("Type Name", "Case sensitive, ensure exact match with actual type name"), _typeName);
 
             if (string.IsNullOrEmpty(_typeName))
+            {
                 EditorGUILayout.HelpBox("Please fill out the Type Name", MessageType.Error);
+            }
 
             _namespace = EditorGUILayout.TextField(new GUIContent("Namespace", "Case sensitive, ensure exact match with actual namespace"), _namespace);
 
             if (string.IsNullOrEmpty(_namespace))
+            {
                 EditorGUILayout.HelpBox("Please fill out the Namespace", MessageType.Error);
+            }
 
             _menuAnim.target = RequiresMenu();
             EditorGUILayout.BeginFadeGroup(_menuAnim.faded);
 
             if (_menuAnim.value)
+            {
                 _menuName = EditorGUILayout.TextField("Menu Name", _menuName);
+            }
 
             EditorGUILayout.EndFadeGroup();
 
@@ -149,7 +157,9 @@ namespace ScriptableObjectArchitecture.Editor
             for (int i = 0; i < SO_CodeGenerator.TYPE_COUNT; i++)
             {
                 if (_states[i] && _menuRequirement[i])
+                {
                     return true;
+                }
             }
 
             return false;
@@ -162,7 +172,9 @@ namespace ScriptableObjectArchitecture.Editor
             for (int i = 0; i < SO_CodeGenerator.TYPE_COUNT; i++)
             {
                 if (_states[i] && _dependencyGraph[i, index])
+                {
                     return true;
+                }
             }
 
             return false;

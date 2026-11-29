@@ -12,7 +12,7 @@ namespace ScriptableObjectArchitecture
         order = SOArchitecture_Utility.ASSET_MENU_ORDER_COLLECTIONS + 4)]
     public class IntVariable : BaseVariable<int, IntEvent>
     {
-        public override bool Clampable { get { return true; } }
+        public override bool Clampable => true;
         protected override int ClampValue(int value)
         {
             if (value.CompareTo(MinClampValue) < 0)

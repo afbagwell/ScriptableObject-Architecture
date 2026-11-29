@@ -12,7 +12,7 @@ namespace ScriptableObjectArchitecture.Editor
         /// <summary>
         /// Options to display in the popup to select constant or variable.
         /// </summary>
-        private static readonly string[] popupOptions =
+        private static readonly string[] _popupOptions =
         {
             "Use Constant",
             "Use Variable"
@@ -28,20 +28,20 @@ namespace ScriptableObjectArchitecture.Editor
         // Warnings
         private const string COULD_NOT_FIND_VALUE_FIELD_WARNING_FORMAT = "Could not find FieldInfo for [{0}] specific property drawer on type [{1}].";
 
-        private Type ValueType { get { return BaseReferenceHelper.GetValueType(fieldInfo); } }
-        private bool SupportsMultiLine { get { return SOArchitecture_EditorUtility.SupportsMultiLine(ValueType); } }
+        private Type ValueType => BaseReferenceHelper.GetValueType(fieldInfo);
+        private bool SupportsMultiLine => SOArchitecture_EditorUtility.SupportsMultiLine(ValueType);
 
-        private SerializedProperty property;
-        private SerializedProperty useConstant;
-        private SerializedProperty constantValue;
-        private SerializedProperty variable;
+        private SerializedProperty _property;
+        private SerializedProperty _useConstant;
+        private SerializedProperty _constantValue;
+        private SerializedProperty _variable;
 
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
-            this.property = property;
-            useConstant = property.FindPropertyRelative("_useConstant");
-            constantValue = property.FindPropertyRelative("_constantValue");
-            variable = property.FindPropertyRelative("_variable");
+            _property = property;
+            _useConstant = property.FindPropertyRelative("_useConstant");
+            _constantValue = property.FindPropertyRelative("_constantValue");
+            _variable = property.FindPropertyRelative("_variable");
 
             int oldIndent = ResetIndent();
 
@@ -66,54 +66,54 @@ namespace ScriptableObjectArchitecture.Editor
             Rect buttonRect = GetPopupButtonRect(fieldRect);
             Rect valueRect = GetValueRect(fieldRect, buttonRect);
 
-            int result = DrawPopupButton(buttonRect, useConstant.boolValue ? 0 : 1);
-            useConstant.boolValue = result == 0;
+            int result = DrawPopupButton(buttonRect, _useConstant.boolValue ? 0 : 1);
+            _useConstant.boolValue = result == 0;
 
             return valueRect;
         }
         private void DrawValue(Rect position, Rect valueRect)
         {
-            if (useConstant.boolValue)
+            if (_useConstant.boolValue)
             {
                 DrawGenericPropertyField(position, valueRect);
             }
             else
             {
-                EditorGUI.PropertyField(valueRect, variable, GUIContent.none);
+                EditorGUI.PropertyField(valueRect, _variable, GUIContent.none);
             }
         }
         private void DrawGenericPropertyField(Rect position, Rect valueRect)
         {
-            if (IsConstantValueMultiline(constantValue))
+            if (IsConstantValueMultiline(_constantValue))
             {
                 using (new EditorGUI.IndentLevelScope())
                 {
                     position.y += EditorGUIUtility.singleLineHeight;
-                    position.height = GenericPropertyDrawer.GetHeight(constantValue, ValueType);
+                    position.height = GenericPropertyDrawer.GetHeight(_constantValue, ValueType);
 
-                    GenericPropertyDrawer.DrawPropertyDrawer(position, constantValue, ValueType);
+                    GenericPropertyDrawer.DrawPropertyDrawer(position, _constantValue, ValueType);
                 }
             }
             else
             {
-                GenericPropertyDrawer.DrawPropertyDrawer(valueRect, constantValue, ValueType, false);
+                GenericPropertyDrawer.DrawPropertyDrawer(valueRect, _constantValue, ValueType, false);
             }
         }
         private Rect GetConstantMultilineRect(Rect position, Rect valueRect)
         {
-            return new Rect(position.x, valueRect.y + EditorGUIUtility.singleLineHeight, position.width, GenericPropertyDrawer.GetHeight(constantValue, ValueType));
+            return new Rect(position.x, valueRect.y + EditorGUIUtility.singleLineHeight, position.width, GenericPropertyDrawer.GetHeight(_constantValue, ValueType));
         }
         private Rect GetMultiLineFieldRect(Rect position)
         {
             return EditorGUI.IndentedRect(new Rect
             {
                 position = new Vector2(position.x, position.y + EditorGUIUtility.singleLineHeight),
-                size = new Vector2(position.width, EditorGUI.GetPropertyHeight(constantValue) + EditorGUIUtility.singleLineHeight)
+                size = new Vector2(position.width, EditorGUI.GetPropertyHeight(_constantValue) + EditorGUIUtility.singleLineHeight)
             });
         }
         private bool ShouldDrawMultiLineField()
         {
-            return useConstant.boolValue && SupportsMultiLine && EditorGUI.GetPropertyHeight(constantValue) > EditorGUIUtility.singleLineHeight;
+            return _useConstant.boolValue && SupportsMultiLine && EditorGUI.GetPropertyHeight(_constantValue) > EditorGUIUtility.singleLineHeight;
         }
         private int ResetIndent()
         {
@@ -129,11 +129,11 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private int DrawPopupButton(Rect rect, int value)
         {
-            return EditorGUI.Popup(rect, value, popupOptions, Styles.PopupStyle);
+            return EditorGUI.Popup(rect, value, _popupOptions, Styles.PopupStyle);
         }
         private Rect GetValueRect(Rect fieldRect, Rect buttonRect)
         {
-            Rect valueRect = new Rect(fieldRect);
+            var valueRect = new Rect(fieldRect);
             valueRect.x += buttonRect.width;
             valueRect.width -= buttonRect.width;
 
@@ -141,7 +141,7 @@ namespace ScriptableObjectArchitecture.Editor
         }
         private Rect GetPopupButtonRect(Rect fieldrect)
         {
-            Rect buttonRect = new Rect(fieldrect);
+            var buttonRect = new Rect(fieldrect);
             buttonRect.yMin += Styles.PopupStyle.margin.top;
             buttonRect.width = Styles.PopupStyle.fixedWidth + Styles.PopupStyle.margin.right;
             buttonRect.height = Styles.PopupStyle.fixedHeight + Styles.PopupStyle.margin.top;
@@ -169,7 +169,7 @@ namespace ScriptableObjectArchitecture.Editor
             return EditorGUIUtility.singleLineHeight;
         }
 
-        static class Styles
+        private static class Styles
         {
             static Styles()
             {

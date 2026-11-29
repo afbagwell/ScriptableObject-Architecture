@@ -12,8 +12,8 @@ namespace ScriptableObjectArchitecture
 where TEvent : GameEventBase<TType>
 where TResponse : UnityEvent<TType>, new()
     {
-        protected override ScriptableObject GameEvent { get { return _event; } }
-        protected override UnityEventBase Response { get { return _response; } }
+        protected override ScriptableObject GameEvent => _event;
+        protected override UnityEventBase Response => _response;
 
         [SerializeField]
         private TEvent _previouslyRegisteredEvent = default(TEvent);
@@ -21,7 +21,7 @@ where TResponse : UnityEvent<TType>, new()
         private TEvent _event = default(TEvent);
         // Unity fills serialized fields only when it loads an object. Create it here so AddComponent does not leave a null response.
         [SerializeField]
-        private TResponse _response = new TResponse();
+        private TResponse _response = new();
 
         [SerializeField]
         protected TType _debugValue = default(TType);
@@ -41,12 +41,16 @@ where TResponse : UnityEvent<TType>, new()
         private void OnEnable()
         {
             if (_event != null)
+            {
                 Register();
+            }
         }
         private void OnDisable()
         {
             if (_event != null)
+            {
                 _event.RemoveListener(this);
+            }
         }
         private void Register()
         {
@@ -63,8 +67,8 @@ where TResponse : UnityEvent<TType>, new()
         where TEvent : GameEventBase
         where TResponse : UnityEvent, new()
     {
-        protected override ScriptableObject GameEvent { get { return _event; } }
-        protected override UnityEventBase Response { get { return _response; } }
+        protected override ScriptableObject GameEvent => _event;
+        protected override UnityEventBase Response => _response;
 
         [SerializeField]
         private TEvent _previouslyRegisteredEvent = default(TEvent);
@@ -72,7 +76,7 @@ where TResponse : UnityEvent<TType>, new()
         private TEvent _event = default(TEvent);
         // See the typed listener above: created here so AddComponent doesn't leave it null.
         [SerializeField]
-        private TResponse _response = new TResponse();
+        private TResponse _response = new();
 
         public void OnEventRaised()
         {
@@ -89,12 +93,16 @@ where TResponse : UnityEvent<TType>, new()
         private void OnEnable()
         {
             if (_event != null)
+            {
                 Register();
+            }
         }
         private void OnDisable()
         {
             if (_event != null)
+            {
                 _event.RemoveListener(this);
+            }
         }
         private void Register()
         {
@@ -118,8 +126,8 @@ where TResponse : UnityEvent<TType>, new()
         private Color _debugColor = Color.cyan;
 #pragma warning restore
 
-        public List<StackTraceEntry> StackTraces { get { return _stackTraces; } }
-        private List<StackTraceEntry> _stackTraces = new List<StackTraceEntry>();
+        public List<StackTraceEntry> StackTraces => _stackTraces;
+        private List<StackTraceEntry> _stackTraces = new();
 
         protected abstract ScriptableObject GameEvent { get; }
         protected abstract UnityEventBase Response { get; }
@@ -128,14 +136,18 @@ where TResponse : UnityEvent<TType>, new()
         {
 #if UNITY_EDITOR
             if (SOArchitecturePreferences.IsDebugEnabled)
+            {
                 StackTraceEntry.AddTo(StackTraces, StackTraceEntry.Create(obj));
+            }
 #endif
         }
         public void AddStackTrace()
         {
 #if UNITY_EDITOR
             if (SOArchitecturePreferences.IsDebugEnabled)
+            {
                 StackTraceEntry.AddTo(StackTraces, StackTraceEntry.Create());
+            }
 #endif
         }
         protected void CreateDebugEntry(UnityEventBase response)
@@ -146,10 +158,14 @@ where TResponse : UnityEvent<TType>, new()
                 GameObject gameObjectTarget = GetGameObject(response.GetPersistentTarget(i));
 
                 if (gameObject == null || gameObjectTarget == null)
+                {
                     continue;
+                }
 
                 if (Vector3.Distance(gameObject.transform.position, gameObjectTarget.transform.position) <= EVENT_MIN_DISTANCE)
+                {
                     continue;
+                }
 
                 string targetName = gameObject ? gameObject.name : "Null";
 
@@ -167,7 +183,7 @@ where TResponse : UnityEvent<TType>, new()
         private const float EVENT_MOVEMENT_SPEED = 3;
         private const float EVENT_MIN_DISTANCE = 0.3f;
 
-        private List<DebugEvent> _debugEntries = new List<DebugEvent>();
+        private List<DebugEvent> _debugEntries = new();
 
         private static class Styles
         {
@@ -203,7 +219,9 @@ where TResponse : UnityEvent<TType>, new()
             DebugEvent debugEvent = _debugEntries[index];
 
             if (debugEvent.Target == null)
+            {
                 return;
+            }
 
             debugEvent.Offset += EVENT_MOVEMENT_SPEED * Time.deltaTime;
 
@@ -221,7 +239,9 @@ where TResponse : UnityEvent<TType>, new()
         private void DrawText(Vector3 position, DebugEvent debugEvent)
         {
             if (!EnableGizmoDebuggin())
+            {
                 return;
+            }
 
             string text = string.Join("\n", new string[] { GameEvent.name, debugEvent.FunctionName });
 
@@ -230,9 +250,11 @@ where TResponse : UnityEvent<TType>, new()
         private void DrawLine()
         {
             if (!EnableGizmoDebuggin())
+            {
                 return;
+            }
 
-            List<GameObject> listeningObjects = new List<GameObject>();
+            var listeningObjects = new List<GameObject>();
 
             for (int i = 0; i < Response.GetPersistentEventCount(); i++)
             {
@@ -242,7 +264,9 @@ where TResponse : UnityEvent<TType>, new()
             foreach (GameObject obj in listeningObjects)
             {
                 if (gameObject == obj)
+                {
                     continue;
+                }
 
                 Handles.DrawDottedLine(transform.position, obj.transform.position, DOTTED_LINE_LENGTH);
             }
@@ -250,12 +274,16 @@ where TResponse : UnityEvent<TType>, new()
         private void DrawPoint(Vector3 position, Vector3 direction)
         {
             if (EnableGizmoDebuggin())
+            {
                 Handles.DrawAAPolyLine(DOT_WIDTH, position, position + (direction.normalized * DOT_LENGTH));
+            }
         }
         private bool EnableGizmoDebuggin()
         {
             if (!SOArchitecturePreferences.AreGizmosEnabled)
+            {
                 return false;
+            }
 
             return _enableGizmoDebugging;
         }
@@ -272,7 +300,7 @@ where TResponse : UnityEvent<TType>, new()
         {
             if (obj is Component)
             {
-                Component component = obj as Component;
+                var component = obj as Component;
 
                 return component.gameObject;
             }

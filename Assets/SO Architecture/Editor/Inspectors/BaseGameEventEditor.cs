@@ -4,7 +4,7 @@ namespace ScriptableObjectArchitecture.Editor
 {
     public abstract class BaseGameEventEditor : UnityEditor.Editor
     {
-        private IStackTraceObject Target { get { return (IStackTraceObject)target; } }
+        private IStackTraceObject Target => (IStackTraceObject)target;
 
         private StackTrace _stackTrace;
 
@@ -20,7 +20,9 @@ namespace ScriptableObjectArchitecture.Editor
             DrawRaiseButton();
 
             if (!SOArchitecturePreferences.IsDebugEnabled)
+            {
                 EditorGUILayout.HelpBox("Debug mode disabled\nStack traces will not be filed on raise!", MessageType.Warning);
+            }
 
             _stackTrace.Draw();
         }

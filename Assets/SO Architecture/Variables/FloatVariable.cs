@@ -12,7 +12,7 @@ namespace ScriptableObjectArchitecture
         order = SOArchitecture_Utility.ASSET_MENU_ORDER_COLLECTIONS + 3)]
     public class FloatVariable : BaseVariable<float, FloatEvent>
     {
-        public override bool Clampable { get { return true; } }
+        public override bool Clampable => true;
         protected override float ClampValue(float value)
         {
             if (value.CompareTo(MinClampValue) < 0)

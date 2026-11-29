@@ -14,7 +14,7 @@ namespace ScriptableObjectArchitecture.Tests
         public static IntVariable CreateInt(int value, bool readOnly = false, bool useDefault = false, int defaultValue = 0,
             bool clamped = false, int min = 0, int max = 0)
         {
-            var variable = ScriptableObject.CreateInstance<IntVariable>();
+            IntVariable variable = ScriptableObject.CreateInstance<IntVariable>();
             var so = new SerializedObject(variable);
             so.FindProperty("_value").intValue = value;
             so.FindProperty("_readOnly").boolValue = readOnly;
@@ -34,7 +34,7 @@ namespace ScriptableObjectArchitecture.Tests
         [Test]
         public void ReadOnlyVariable_ResetsToDefault_WithoutWarning()
         {
-            var variable = TestVariables.CreateInt(5, readOnly: true, useDefault: true, defaultValue: 42);
+            IntVariable variable = TestVariables.CreateInt(5, readOnly: true, useDefault: true, defaultValue: 42);
             try
             {
                 variable.OnEnable();
@@ -51,7 +51,7 @@ namespace ScriptableObjectArchitecture.Tests
         [Test]
         public void ReadOnlyVariable_OnValidate_DoesNotWarn()
         {
-            var variable = TestVariables.CreateInt(5, readOnly: true);
+            IntVariable variable = TestVariables.CreateInt(5, readOnly: true);
             try
             {
                 variable.OnValidate();
@@ -68,7 +68,7 @@ namespace ScriptableObjectArchitecture.Tests
         [Test]
         public void SceneVariable_RejectsWrites()
         {
-            var variable = ScriptableObject.CreateInstance<SceneVariable>();
+            SceneVariable variable = ScriptableObject.CreateInstance<SceneVariable>();
             try
             {
                 SceneInfo before = variable.Value;

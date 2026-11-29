@@ -9,11 +9,11 @@ namespace ScriptableObjectArchitecture.Editor
     {
         public PropertyDrawIterator(Rect rect, SerializedProperty property, bool drawLabel) : base(property, drawLabel)
         {
-            this.rect = rect;
-            this.rect.height = EditorGUIUtility.singleLineHeight;
+            _rect = rect;
+            _rect.height = EditorGUIUtility.singleLineHeight;
         }
 
-        private Rect rect;
+        private Rect _rect;
 
         public override void Draw()
         {
@@ -24,16 +24,16 @@ namespace ScriptableObjectArchitecture.Editor
 
         protected override void DrawPropertyWithLabel()
         {
-            EditorGUI.PropertyField(rect, iterator);
+            EditorGUI.PropertyField(_rect, _iterator);
         }
         protected override void DrawProperty()
         {
-            EditorGUI.PropertyField(rect, iterator, GUIContent.none);
+            EditorGUI.PropertyField(_rect, _iterator, GUIContent.none);
         }
 
         private void MoveRectDownOneLine()
         {
-            rect.y += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
+            _rect.y += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
         }
     }
 }

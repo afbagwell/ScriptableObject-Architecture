@@ -47,7 +47,9 @@ namespace ScriptableObjectArchitecture
             list.Insert(0, entry);
 
             if (list.Count > MAX_ENTRIES)
+            {
                 list.RemoveAt(list.Count - 1);
+            }
         }
         public static StackTraceEntry Create(object obj)
         {
@@ -60,7 +62,9 @@ namespace ScriptableObjectArchitecture
         public override bool Equals(object obj)
         {
             if (obj == null)
+            {
                 return false;
+            }
 
             if (obj is StackTraceEntry)
             {
@@ -71,7 +75,7 @@ namespace ScriptableObjectArchitecture
         }
         public bool Equals(StackTraceEntry other)
         {
-            return other._id == this._id;
+            return other._id == _id;
         }
         public override int GetHashCode()
         {

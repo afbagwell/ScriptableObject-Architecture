@@ -31,10 +31,7 @@ namespace ScriptableObjectArchitecture
 
         public TBase Value
         {
-            get
-            {
-                return (_useConstant || _variable == null) ? _constantValue : _variable.Value;
-            }
+            get => (_useConstant || _variable == null) ? _constantValue : _variable.Value;
             set
             {
                 if (!_useConstant && _variable != null)
@@ -48,17 +45,11 @@ namespace ScriptableObjectArchitecture
                 }
             }
         }
-        public bool IsValueDefined
-        {
-            get
-            {
-                return _useConstant || _variable != null;
-            }
-        }
+        public bool IsValueDefined => _useConstant || _variable != null;
 
         public BaseReference CreateCopy()
         {
-            BaseReference<TBase, TVariable> copy = (BaseReference<TBase, TVariable>)System.Activator.CreateInstance(GetType());
+            var copy = (BaseReference<TBase, TVariable>)System.Activator.CreateInstance(GetType());
             copy._useConstant = _useConstant;
             copy._constantValue = _constantValue;
             copy._variable = _variable;
@@ -68,22 +59,30 @@ namespace ScriptableObjectArchitecture
         public void AddListener(IGameEventListener listener)
         {
             if (_variable != null)
+            {
                 _variable.AddListener(listener);
+            }
         }
         public void RemoveListener(IGameEventListener listener)
         {
             if (_variable != null)
+            {
                 _variable.RemoveListener(listener);
+            }
         }
         public void AddListener(System.Action action)
         {
             if (_variable != null)
+            {
                 _variable.AddListener(action);
+            }
         }
         public void RemoveListener(System.Action action)
         {
             if (_variable != null)
+            {
                 _variable.RemoveListener(action);
+            }
         }
         public override string ToString()
         {
