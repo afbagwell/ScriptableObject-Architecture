@@ -24,8 +24,10 @@ namespace ScriptableObjectArchitecture.Editor
         private const string CONSTANT_VALUE_PROPERTY_NAME = "_constantValue";
         private const string USE_CONSTANT_VALUE_PROPERTY_NAME = "_useConstant";
 
-        private Type ValueType => BaseReferenceHelper.GetValueType(fieldInfo);
+        // Unity keeps one drawer per field, so fieldInfo and the value type do not change.
+        private Type ValueType => _valueType ??= BaseReferenceHelper.GetValueType(fieldInfo);
 
+        private Type _valueType;
         private SerializedProperty _useConstant;
         private SerializedProperty _constantValue;
         private SerializedProperty _variable;
