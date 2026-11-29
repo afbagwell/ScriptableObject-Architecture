@@ -14,7 +14,9 @@ namespace ScriptableObjectArchitecture.Editor
         {
             base.OnEnable();
 
-            _raiseMethod = target.GetType().BaseType.GetMethod("Raise", BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public);
+            // Find Raise(T) by its parameter type, so it is found at any depth of inheritance and not confused with Raise().
+            Type valueType = GetDebugValueType(serializedObject.FindProperty("_debugValue"));
+            _raiseMethod = target.GetType().GetMethod("Raise", new[] { valueType });
         }
         protected override void DrawRaiseButton()
         {

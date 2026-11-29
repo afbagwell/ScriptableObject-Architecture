@@ -187,6 +187,75 @@ namespace ScriptableObjectArchitecture.Tests
         }
     }
 
+    // The typed Raise buttons work for subclasses of the built-in event and listener types.
+    // The tests call the methods that the button calls, because GUI calls fail outside OnGUI.
+    public class TypedRaiseButtonSubclassTests
+    {
+        private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        private class DerivedObjectGameEvent : ObjectGameEvent
+        {
+        }
+
+        private class DerivedObjectGameEventListener : ObjectGameEventListener
+        {
+        }
+
+        [Test]
+        public void TypedEventEditor_RaisesSubclassOfConcreteEvent()
+        {
+            var evt = ScriptableObject.CreateInstance<DerivedObjectGameEvent>();
+            UnityEditor.Editor editor = UnityEditor.Editor.CreateEditor(evt);
+            try
+            {
+                Object received = null;
+                evt.AddListener((Object value) => received = value);
+
+                ClickRaise(editor, evt);
+
+                Assert.AreSame(evt, received);
+            }
+            finally
+            {
+                Object.DestroyImmediate(editor);
+                Object.DestroyImmediate(evt);
+            }
+        }
+
+        [Test]
+        public void TypedListenerEditor_RaisesSubclassOfConcreteListener()
+        {
+            var go = new GameObject("SOA test listener");
+            var listener = go.AddComponent<DerivedObjectGameEventListener>();
+            UnityEditor.Editor editor = UnityEditor.Editor.CreateEditor(listener);
+            try
+            {
+                Object received = null;
+                var response = (ObjectUnityEvent)typeof(BaseGameEventListener<Object, ObjectGameEvent, ObjectUnityEvent>).GetField("_response", PrivateInstance).GetValue(listener);
+                response.AddListener(value => received = value);
+
+                ClickRaise(editor, go);
+
+                Assert.AreSame(go, received);
+            }
+            finally
+            {
+                Object.DestroyImmediate(editor);
+                Object.DestroyImmediate(go);
+            }
+        }
+
+        private static void ClickRaise(UnityEditor.Editor editor, Object debugValue)
+        {
+            SerializedProperty property = editor.serializedObject.FindProperty("_debugValue");
+            property.objectReferenceValue = debugValue;
+            editor.serializedObject.ApplyModifiedPropertiesWithoutUndo();
+
+            object value = editor.GetType().GetMethod("GetDebugValue", PrivateInstance).Invoke(editor, new object[] { property });
+            editor.GetType().GetMethod("CallMethod", PrivateInstance).Invoke(editor, new[] { value });
+        }
+    }
+
     // Stack trace entries must not use the game's random number generator.
     public class StackTraceEntryIdTests
     {
