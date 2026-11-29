@@ -42,6 +42,7 @@ namespace ScriptableObjectArchitecture.Editor
 
             return elementRect;
         }
+        [System.Obsolete("MultiLine has no effect. SupportsMultiLine will be removed in a future version.")]
         public static bool SupportsMultiLine(Type type)
         {
             return type.GetCustomAttributes(typeof(MultiLine), true).Length > 0;

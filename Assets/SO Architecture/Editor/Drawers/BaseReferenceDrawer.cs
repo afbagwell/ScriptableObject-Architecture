@@ -21,24 +21,17 @@ namespace ScriptableObjectArchitecture.Editor
         private const float MultilineThreshold = 20;
 
         // Property Names
-        private const string VARIABLE_PROPERTY_NAME = "_variable";
         private const string CONSTANT_VALUE_PROPERTY_NAME = "_constantValue";
         private const string USE_CONSTANT_VALUE_PROPERTY_NAME = "_useConstant";
 
-        // Warnings
-        private const string COULD_NOT_FIND_VALUE_FIELD_WARNING_FORMAT = "Could not find FieldInfo for [{0}] specific property drawer on type [{1}].";
-
         private Type ValueType => BaseReferenceHelper.GetValueType(fieldInfo);
-        private bool SupportsMultiLine => SOArchitecture_EditorUtility.SupportsMultiLine(ValueType);
 
-        private SerializedProperty _property;
         private SerializedProperty _useConstant;
         private SerializedProperty _constantValue;
         private SerializedProperty _variable;
 
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
-            _property = property;
             _useConstant = property.FindPropertyRelative("_useConstant");
             _constantValue = property.FindPropertyRelative("_constantValue");
             _variable = property.FindPropertyRelative("_variable");
@@ -98,22 +91,6 @@ namespace ScriptableObjectArchitecture.Editor
             {
                 GenericPropertyDrawer.DrawPropertyDrawer(valueRect, _constantValue, ValueType, false);
             }
-        }
-        private Rect GetConstantMultilineRect(Rect position, Rect valueRect)
-        {
-            return new Rect(position.x, valueRect.y + EditorGUIUtility.singleLineHeight, position.width, GenericPropertyDrawer.GetHeight(_constantValue, ValueType));
-        }
-        private Rect GetMultiLineFieldRect(Rect position)
-        {
-            return EditorGUI.IndentedRect(new Rect
-            {
-                position = new Vector2(position.x, position.y + EditorGUIUtility.singleLineHeight),
-                size = new Vector2(position.width, EditorGUI.GetPropertyHeight(_constantValue) + EditorGUIUtility.singleLineHeight)
-            });
-        }
-        private bool ShouldDrawMultiLineField()
-        {
-            return _useConstant.boolValue && SupportsMultiLine && EditorGUI.GetPropertyHeight(_constantValue) > EditorGUIUtility.singleLineHeight;
         }
         private int ResetIndent()
         {
