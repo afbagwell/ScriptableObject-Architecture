@@ -50,18 +50,7 @@ Runtime code must also compile for players, without `UNITY_EDITOR`. The Editor d
 
 ## Code style
 
-- In code files, avoid emdash `—`, unicode arrow `→` or any unicode characters: `×`, `…` ; use ASCII equivalents instead: `-`, `->`, `x`, `...`
-- Do NOT split a line into multiple lines mid-sentence, do NOT try to force the line to fit a fixed number of characters
-- `.cs` files should use 4-space indentation and LF line endings (`.editorconfig`), and should not start with a UTF-8 BOM. Convert any files that don't conform to this as you work on them.
-- Code comments:
-    - Keep them concise (usually 1-2 lines), only where the code is not self-explanatory
-    - Write code first, then add comments only where needed
-    - Do not hard-wrap to a fixed column width
-    - Use ASD-STE100 Simplified Technical English, simple wordings (write like cavemen if needed)
-    - Do not add comments to code copied from elsewhere
-    - Do not reference the user's task or conversation; comments must make sense to any future reader
-    - Note: Remind yourself of this point regularly, as it often gets lost between context compactions
-
+Before writing, editing or reviewing any C# file, or answering a question about how C# should be written here, load the `unity-csharp-style` skill. It holds all the code style rules for this repo.
 
 ## Things that bite
 
