@@ -20,12 +20,24 @@ charset = utf-8
 trim_trailing_whitespace = true
 insert_final_newline = false
 
-# Braces: Allman style, and always use braces
+# Braces: Allman style. Braces are required, except for a one-line guard clause such as
+# "if (x < 0) return;". The skill limits which one-line bodies are allowed (simple returns, continue, break).
 csharp_new_line_before_open_brace = all
 csharp_new_line_before_else = true
 csharp_new_line_before_catch = true
 csharp_new_line_before_finally = true
-csharp_prefer_braces = true:warning
+csharp_prefer_braces = when_multiline:warning
+
+# Rider / ReSharper: the same brace rule, but loops always use braces
+resharper_braces_for_ifelse = required_for_multiline
+resharper_braces_for_for = required
+resharper_braces_for_foreach = required
+resharper_braces_for_while = required
+resharper_braces_for_dowhile = required
+resharper_braces_for_using = required
+resharper_braces_for_lock = required
+resharper_braces_for_fixed = required
+resharper_place_simple_embedded_statement_on_same_line = if_owner_is_single_line
 
 # Indentation: indent case labels and their contents
 csharp_indent_switch_labels = true
@@ -52,7 +64,8 @@ csharp_space_before_open_square_brackets = false
 csharp_space_around_declaration_statements = false
 
 # Statements and declarations on their own lines
-csharp_preserve_single_line_statements = false
+# true keeps one-line guard clauses such as "if (x < 0) return;". One declaration per line is a skill rule.
+csharp_preserve_single_line_statements = true
 csharp_preserve_single_line_blocks = true
 
 # Access modifiers: always written, in the default order
@@ -66,6 +79,9 @@ csharp_style_var_for_built_in_types = true:silent
 
 # new(): leave out the type after new when it is already written on the left
 csharp_style_implicit_object_creation_when_type_is_apparent = true:suggestion
+# Rider / ReSharper: the same rule. Keep the type when it is not written nearby (return new Foo();).
+resharper_object_creation_when_type_evident = target_typed
+resharper_object_creation_when_type_not_evident = explicitly_typed
 
 # Expression bodies: single-line read-only properties and accessors use =>
 csharp_style_expression_bodied_properties = when_on_single_line:suggestion

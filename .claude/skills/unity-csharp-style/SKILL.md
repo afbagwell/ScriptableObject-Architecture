@@ -56,6 +56,7 @@ Exception: a string that the running application shows to the user (UI text, Ins
 - Use `[Tooltip("...")]`, not a comment, to explain a serialized field. Designers see tooltips in the Inspector, but not comments.
 - Put related Inspector data in a `[Serializable]` class or struct.
 - Use properties for simple get/set. Use methods for logic or slow work.
+- When the type is already written on the left (field, property initializer, local with an explicit type), use target-typed `new()`: `private readonly List<int> _items = new();`, not `new List<int>()`. Keep the type name where it is not written nearby, such as `return new Foo();` or a method argument. With `var`, the type stays on the right: `var items = new List<int>();`.
 
 ## Class layout
 
@@ -89,6 +90,18 @@ A fixed order helps the reader find members fast.
 
 - Use a `switch` instead of a long `if` / `else if` chain when it reads better.
 - Give each `switch` a `default` case, even if it handles all known values.
+- Guard clauses go on one line, without braces, when all of these are true:
+  - The `if` has no `else` (and is not an `else if`).
+  - The condition fits on the `if` line.
+  - The body is one of: `return;`, `return` with a literal (`true`, `false`, `null`, `default`, `0`, `-1`, `"text"`), `return` with a single variable or parameter name, `continue;` or `break;`.
+
+  ```csharp
+  if (x < 0) return;
+  if (x < 0) return -1;
+  if (item == null) continue;
+  ```
+- All other `if` bodies use braces on their own lines. This includes `throw`, method calls, member access (`return x.Count;`), any other expression, and every branch of an `if` / `else` chain. `.editorconfig` allows any one-line body (`when_multiline`), so check this rule yourself.
+- Loops (`for`, `foreach`, `while`, `do`) always use braces.
 
 ## Comments
 
